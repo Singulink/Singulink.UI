@@ -4,6 +4,15 @@
 
 Reference **Singulink.UI.Icons.WinUI** from the UI project. It supports WinUI 3 (WinAppSDK) and every Uno Platform head from a single package.
 
+Its major version follows Uno Platform's:
+
+| Singulink.UI.Icons.WinUI | Uno Platform | WinAppSDK |
+| --- | --- | --- |
+| 2.x | 7 | 2.5+ |
+| 1.x | 6.5+ | 1.7+ |
+
+Both work with icon packs from any 1.x Icon Pack Builder, since they depend on the 1.x base package (see [Packages](getting-started.md#packages)).
+
 ### Font Setup
 
 Add the exported font to the project's assets and declare a font family resource, for example in `App.xaml`:

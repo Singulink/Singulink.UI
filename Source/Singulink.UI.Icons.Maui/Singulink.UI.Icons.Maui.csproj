@@ -4,7 +4,7 @@
     <UseMaui>true</UseMaui>
     <RootNamespace>Singulink.UI.Icons.Maui</RootNamespace>
 
-    <Version>$(IconsVersion)</Version>
+    <Version>$(IconsMauiVersion)</Version>
     <PackageTags>MAUI; Icons; RTL; IconPackBuilder;</PackageTags>
     <Description>.NET MAUI support for icon packs built with Singulink Icon Pack Builder: flow direction aware font icons.</Description>
   </PropertyGroup>

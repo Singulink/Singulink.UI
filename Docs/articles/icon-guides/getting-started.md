@@ -24,6 +24,8 @@ Right-to-left versions of directional icons are included automatically (see [Rig
 
 Reference the base package from projects that only need to refer to icons (for example a view model project) and the framework package from the UI project.
 
+Each package has its own version. The base package's major version is Icon Pack Builder's output format: any 1.x Icon Pack Builder generates code for any 1.x base package. A framework package's major version follows its framework, such as Uno Platform for **Singulink.UI.Icons.WinUI** (see [WinUI and Uno Platform](winui.md)), and every framework package depends on base package 1.x.
+
 ### Building an Icon Pack
 
 The quickest way to try Icon Pack Builder is the **[browser version](https://iconpackbuilder.singulink.com/)**, which needs nothing installed: projects are kept in the browser's local storage (or opened from a `.ipproj` file on your computer) and exports download as a zip containing the font, the generated files and the project file. The first export also downloads the font subsetter, about 10 MB.

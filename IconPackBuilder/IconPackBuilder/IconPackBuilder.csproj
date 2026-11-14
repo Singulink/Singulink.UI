@@ -22,7 +22,7 @@
     <!-- Release WebAssembly builds (the web app and the VS Code extension) are compiled ahead of time instead of running in the interpreter. -->
     <RunAOTCompilation Condition="$(TargetFramework.Contains('browserwasm')) And '$(Configuration)' == 'Release'">true</RunAOTCompilation>
     <!-- Neutral dark splash so the WebAssembly loader does not flash white; inside VS Code the page overrides it with the editor background. -->
-    <UnoSplashScreenColor>#202020</UnoSplashScreenColor>
+    <UnoSplashScreenBackgroundColor>#202020</UnoSplashScreenBackgroundColor>
 
     <!-- Display name -->
     <ApplicationTitle>Singulink Icon Pack Builder</ApplicationTitle>
@@ -54,10 +54,7 @@
     <UnoFeatures>
       Toolkit;
       Mvvm;
-      SkiaRenderer;
     </UnoFeatures>
-
-    <SkiaSharpVersion>4.152.0</SkiaSharpVersion>
   </PropertyGroup>
   
   <ItemGroup>

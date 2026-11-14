@@ -152,7 +152,7 @@ function verifyApp(mediaAppDir) {
 /**
  * Makes the Uno bootstrapper configuration loadable from the webview.
  *
- * Uno generates `uno-config.js` for hosting at a site root: `uno_app_base` and every dependency are absolute paths such as
+ * Uno generates `uno-config.js` (next to `index.html`) for hosting at a site root: `uno_app_base` and every dependency are absolute paths such as
  * `/package_<hash>/Uno.Wasm.js`. Inside the webview the page origin is `vscode-webview://...` while the app files are served
  * from the extension's resource URI (the `<base href>` of the generated HTML), so root-absolute paths 404 and the app never
  * boots. Rewriting them to `./package_<hash>/...` makes them resolve against the base URI. The PWA service worker is disabled
@@ -166,7 +166,7 @@ function patchUnoConfig(mediaAppDir) {
         fail(`${mediaAppDir} does not contain a package_<hash> folder; is it the published wwwroot output?`);
     }
 
-    const configPath = path.join(mediaAppDir, packageDir.name, 'uno-config.js');
+    const configPath = path.join(mediaAppDir, 'uno-config.js');
 
     if (!fs.existsSync(configPath)) {
         fail(`${configPath} not found; the Uno bootstrapper layout may have changed.`);

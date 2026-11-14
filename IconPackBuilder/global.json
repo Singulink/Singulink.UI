@@ -1,9 +1,9 @@
 {
   "sdk": {
-    "version": "10.0.401",
+    "version": "10.0.403",
     "rollForward": "latestFeature"
   },
   "msbuild-sdks": {
-    "Uno.Sdk": "6.8.0-dev.66"
+    "Uno.Sdk": "7.0.22"
   }
 }

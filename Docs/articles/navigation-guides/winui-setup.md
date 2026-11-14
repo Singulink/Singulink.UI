@@ -16,6 +16,8 @@ Add the `Singulink.UI.Navigation.WinUI` package to your client project. It bring
 <PackageReference Include="Singulink.UI.Navigation" Version="..." />
 ```
 
+Use version 8.x with Uno Platform 7 (WinAppSDK 2.5+) and 7.x with Uno Platform 6.5+ (WinAppSDK 1.7+). The navigation packages share a version, so keep `Singulink.UI.Navigation` and `Singulink.UI.Navigation.Testing` on the same version as `Singulink.UI.Navigation.WinUI`.
+
 ## Creating the Navigator
 
 The typical place to create the navigator is in the constructor of your main window (or any other window that hosts navigable content). The simplest setup passes the window directly to the navigator, which installs a control that will host navigated views:

@@ -1,20 +1,16 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
     <RootNamespace>Singulink.UI.Icons.WinUI</RootNamespace>
-    <TargetFrameworks>net10.0;net10.0-windows10.0.26100;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <TargetFrameworks>net10.0;net10.0-windows10.0.26100</TargetFrameworks>
     <UnoSingleProject>true</UnoSingleProject>
     <OutputType>Library</OutputType>
     <GenerateLibraryLayout>true</GenerateLibraryLayout>
     <!-- Uno0001: FlowDirection is flagged as not implemented for Android/iOS/native WASM; it is implemented on Skia and the inherited value still flows elsewhere. -->
     <NoWarn>$(NoWarn);Uno0001</NoWarn>
 
-    <Version>$(IconsVersion)</Version>
+    <Version>$(IconsWinUIVersion)</Version>
     <PackageTags>WinUI; Uno Platform; Icons; RTL; IconPackBuilder;</PackageTags>
     <Description>WinUI 3 / Uno Platform support for icon packs built with Singulink Icon Pack Builder: flow direction aware font icons.</Description>
-
-    <UnoFeatures>
-      SkiaRenderer;
-    </UnoFeatures>
   </PropertyGroup>
 
   <ItemGroup>

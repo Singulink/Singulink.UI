@@ -1,11 +1,21 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
-  <!-- Packages that ship together share a version: the navigation packages, the icon packages and the XAML packages. -->
+  <!-- The navigation packages share a version, and so do the XAML packages. Their WinUI packages follow Uno Platform's major version, so the whole group
+       moves with them: Navigation 7.x and Xaml 3.x are for Uno Platform 6, Navigation 8.x and Xaml 4.x for Uno Platform 7.
+
+       Each icon package has its own version. The base package's major version is the output format version of Icon Pack Builder: any 1.x Icon Pack
+       Builder generates code for any 1.x base package. A framework package's major version follows its framework (Icons.WinUI 1.x is for Uno Platform 6,
+       2.x for Uno Platform 7), and each framework package depends on base package 1.x. -->
   <PropertyGroup Label="Package Versions">
-    <NavigationVersion>7.5.2</NavigationVersion>
+    <NavigationVersion>8.0.0</NavigationVersion>
+    <XamlVersion>4.0.0</XamlVersion>
+
     <IconsVersion>1.3.0</IconsVersion>
-    <XamlVersion>3.9.0</XamlVersion>
+    <IconsAvaloniaVersion>1.3.0</IconsAvaloniaVersion>
+    <IconsMauiVersion>1.3.0</IconsMauiVersion>
+    <IconsWinUIVersion>2.0.0</IconsWinUIVersion>
+    <IconsWpfVersion>1.3.0</IconsWpfVersion>
   </PropertyGroup>
 
   <PropertyGroup>

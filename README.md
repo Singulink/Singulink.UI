@@ -54,7 +54,7 @@ The **Singulink.UI.Icons** package provides the base types used by generated pac
 
 **[Try it in your browser](https://iconpackbuilder.singulink.com/)** with nothing to install, install the builder as a .NET global tool with `dotnet tool install -g Singulink.IconPackBuilder` and run `iconpackbuilder`, or install the **[Visual Studio Code extension](https://marketplace.visualstudio.com/items?itemName=Singulink.singulink-icon-pack-builder)** to edit `.ipproj` files right inside VS Code. See the [Icon Guides](https://www.singulink.com/Docs/Singulink.UI/articles/icon-guides/getting-started.html) on the documentation site for a walkthrough of the builder and per-framework usage.
 
-**Supported Platforms**: .NET 8.0+ for the base package and WPF/Avalonia packages; .NET 10.0+ for WinUI (WinAppSDK 1.7+), Uno Platform 6.5+ and .NET MAUI
+**Supported Platforms**: .NET 8.0+ for the base package and WPF/Avalonia packages; .NET 10.0+ for WinUI and .NET MAUI. **Singulink.UI.Icons.WinUI** 2.x supports Uno Platform 7 and WinAppSDK 2.5+, and 1.x supports Uno Platform 6.5+ and WinAppSDK 1.7+.
 
 ### Singulink.UI.Navigation
 
@@ -77,7 +77,7 @@ The base library is not tied to any particular UI framework but currently only W
 
 See the [Navigation Guides](https://www.singulink.com/Docs/Singulink.UI/articles/navigation-guides/getting-started.html) on the documentation site for a tour of the API and common usage patterns. You can also explore the [Playground](https://github.com/Singulink/Singulink.UI/tree/main/Playground) and [Icon Pack Builder](https://github.com/Singulink/Singulink.UI/tree/main/IconPackBuilder) projects for real-world examples.
 
-**Supported Platforms**: .NET 10.0+, WinUI (WinAppSDK 1.7+), Uno Platform 6.5+
+**Supported Platforms**: .NET 10.0+. Version 8.x supports Uno Platform 7 and WinAppSDK 2.5+, and 7.x supports Uno Platform 6.5+ and WinAppSDK 1.7+. The navigation packages share a version, so use the same version of each.
 
 ### Singulink.UI.Xaml.WinUI
 
@@ -105,7 +105,7 @@ Uri="{x:Bind c:Uri.Phone(Model.PhoneString)}"
 Uri="{x:Bind c:Uri.Website(Model.WebsiteString)}"
 ```
 
-**Supported Platforms**: .NET 10.0+, WinUI (WinAppSDK 1.7+), Uno Platform 6.5+
+**Supported Platforms**: .NET 10.0+. Version 4.x supports Uno Platform 7 and WinAppSDK 2.5+, and 3.x supports Uno Platform 6.5+ and WinAppSDK 1.7+.
 
 ### Singulink.UI.Tasks
 

@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Uno.Sdk">
   <PropertyGroup>
     <RootNamespace>Singulink.UI.Xaml</RootNamespace>
-    <TargetFrameworks>net10.0;net10.0-ios;net10.0-android;net10.0-windows10.0.26100;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <TargetFrameworks>net10.0;net10.0-windows10.0.26100</TargetFrameworks>
     <UnoSingleProject>true</UnoSingleProject>
     <OutputType>Library</OutputType>
     <!-- Ensures the .xr.xml files are generated in a proper layout folder -->
@@ -10,15 +10,6 @@
     <Version>$(XamlVersion)</Version>
     <PackageTags>WinUI; Uno Platform; XAML; Behaviors; Convert; Converters; MVVM; Toolkit;</PackageTags>
     <Description>Singulink WinUI 3 / Uno Platform XAML extensions (behaviors, converters, static convert methods).</Description>
-    
-    <!--
-      UnoFeatures let's you quickly add and manage implicit package references based on the features you want to use.
-      https://aka.platform.uno/singleproject-features
-    -->
-    
-    <UnoFeatures>
-      SkiaRenderer;
-    </UnoFeatures>
   </PropertyGroup>
 
   <ItemGroup>

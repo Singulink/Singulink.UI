@@ -45,11 +45,7 @@ public sealed partial class Navigator : NavigatorCore, IDialogPresenter
     private readonly ViewNavigator _viewNavigator;
 
     private bool _isSystemNavigationHooked;
-#if WINDOWS
     private TypedEventHandler<object, Microsoft.UI.Xaml.WindowActivatedEventArgs>? _windowActivatedHandler;
-#else
-    private WindowActivatedEventHandler? _windowActivatedHandler;
-#endif
 
     private Window? _hookedWindow;
 #if !__WASM__
@@ -149,13 +145,7 @@ public sealed partial class Navigator : NavigatorCore, IDialogPresenter
         {
             var window = (Window)sender;
 
-#if WINDOWS
-            const WindowActivationState deactivatedState = WindowActivationState.Deactivated;
-#else
-            const CoreWindowActivationState deactivatedState = CoreWindowActivationState.Deactivated;
-#endif
-
-            if (!hasNavigated && args.WindowActivationState != deactivatedState)
+            if (!hasNavigated && args.WindowActivationState != WindowActivationState.Deactivated)
             {
                 hasNavigated = true;
                 window.Activated -= _windowActivatedHandler;
