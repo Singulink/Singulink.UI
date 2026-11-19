@@ -1,6 +1,7 @@
 # Singulink UI Toolkit
 
 [![Chat on Discord](https://img.shields.io/discord/906246067773923490)](https://discord.gg/EkQhJFsBu6)
+[![View documentation](https://img.shields.io/badge/View-Documentation-blue)](https://www.singulink.com/Docs/Singulink.UI/)
 
 **UI Toolkit** provides a variety of complementary MVVM and XAML-based components that help streamline complex UI development scenarios. It currently focuses on WinUI and [Uno Platform](https://github.com/unoplatform/uno) applications, but some components are UI framework-agnostic.
 
@@ -26,7 +27,7 @@ Libraries may be in the following states:
 
 You are free to use any libraries or code in this repository that you find useful and feedback/contributions are welcome regardless of library state.
 
-API documentation is available on the [project documentation site](https://www.singulink.com/Docs/Singulink.UI/index.html).
+**Documentation**: guides, examples and the fully documented API are on the [project documentation site](https://www.singulink.com/Docs/Singulink.UI/index.html).
 
 ### About Singulink
 
