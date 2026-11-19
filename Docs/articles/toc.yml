@@ -1,4 +1,6 @@
-- name: Navigation Guides
+# The section folders keep their old names (navigation-guides, icon-guides) because published package readmes link to pages in them.
+- name: Navigation
   href: navigation-guides/toc.yml
-- name: Icon Guides
+
+- name: Icons
   href: icon-guides/toc.yml

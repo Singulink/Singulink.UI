@@ -2,25 +2,11 @@
 
 # WinUI / Uno Setup
 
-This guide covers the host-side configuration needed to wire a <xref:Singulink.UI.Navigation.WinUI.Navigator> into a WinUI or Uno Platform application.
-
-## Installing the Packages
-
-Add the `Singulink.UI.Navigation.WinUI` package to your client project. It brings in `Singulink.UI.Navigation` transitively, so view-model projects only need the core package.
-
-```xml
-<!-- In your client project (WinUI / Uno app): -->
-<PackageReference Include="Singulink.UI.Navigation.WinUI" Version="..." />
-
-<!-- In your view model project: -->
-<PackageReference Include="Singulink.UI.Navigation" Version="..." />
-```
-
-Use version 8.x with Uno Platform 7 (WinAppSDK 2.5+) and 7.x with Uno Platform 6.5+ (WinAppSDK 1.7+). The navigation packages share a version, so keep `Singulink.UI.Navigation` and `Singulink.UI.Navigation.Testing` on the same version as `Singulink.UI.Navigation.WinUI`.
+This guide covers the host-side configuration needed to wire a <xref:Singulink.UI.Navigation.WinUI.Navigator> into a WinUI or Uno Platform application. [Getting Started](getting-started.md#installing-the-packages) lists the packages to install and which version goes with which Uno Platform version.
 
 ## Creating the Navigator
 
-The typical place to create the navigator is in the constructor of your main window (or any other window that hosts navigable content). The simplest setup passes the window directly to the navigator, which installs a control that will host navigated views:
+The typical place to create the navigator is the constructor of your main window, or of any other window that hosts navigable content. The simplest setup passes the window directly to the navigator, which installs a control that hosts the navigated views:
 
 ```csharp
 using Microsoft.UI.Xaml;
@@ -52,10 +38,10 @@ public sealed partial class MainWindow : Window
         // Dialogs
         builder.MapDialog<ConfirmDeleteDialogViewModel, ConfirmDeleteDialog>();
 
-        // Register route definitions (see Defining Routes guide)
+        // Register route definitions (see Defining Routes)
         Routes.AddAllRoutes(builder);
 
-        // Optional: tune stack sizes and caching
+        // Optional: tune stack sizes and caching (see Keeping View Models Alive)
         builder.ConfigureNavigationStacks(maxSize: 30, maxBackCachedDepth: 10, maxForwardCachedDepth: 5);
     }
 
@@ -76,87 +62,122 @@ public sealed partial class MainWindow : Window
 }
 ```
 
+On WebAssembly the initial route comes from the browser's address bar. See [Running in the Browser](webassembly.md) for deep links, hosting under a sub-folder and what happens when the tab is closed.
+
 #### Navigator Constructor Overloads
 
-There are three <xref:Singulink.UI.Navigation.WinUI.Navigator> constructors:
+| Constructor | Use it when |
+|---|---|
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Microsoft.UI.Xaml.Window,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})> | Recommended for typical apps. The navigator manages the window's content and uses it to host views. |
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Microsoft.UI.Xaml.Controls.ContentControl,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})> | You want custom XAML chrome around the navigator, such as a navigation rail or status bar, with only part of the window hosting navigated views. Place your own `ContentControl` where navigated content should appear. |
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Singulink.UI.Navigation.WinUI.ViewNavigator,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})> | Advanced scenarios where the host control is customized: pass a pre-built <xref:Singulink.UI.Navigation.WinUI.ViewNavigator>. |
 
-- <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Microsoft.UI.Xaml.Window,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})>: the recommended overload for typical apps. The navigator manages the window's content and uses it to host views.
-- <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Microsoft.UI.Xaml.Controls.ContentControl,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})>: use this when you want custom XAML chrome around the navigator (e.g. a window with a navigation rail, status bar, or other surrounding UI where only part of the window hosts navigated views). Provide your own `ContentControl` placed wherever you want navigated content to appear.
-- <xref:Singulink.UI.Navigation.WinUI.Navigator.%23ctor(Singulink.UI.Navigation.WinUI.ViewNavigator,System.Action{Singulink.UI.Navigation.WinUI.NavigatorBuilder})>: accepts a pre-built <xref:Singulink.UI.Navigation.WinUI.ViewNavigator> for advanced scenarios where the host control is customized.
+#### More Than One Window
+
+Each window has its own navigator. Create it in the window's constructor, in the same way as for the main window:
+
+```csharp
+public sealed partial class DocumentWindow : Window
+{
+    public Navigator Navigator { get; }
+
+    public DocumentWindow()
+    {
+        Navigator = new Navigator(this, ConfigureNavigator);      // this window's own navigator
+        Navigator.HookWindowActivatedEvent(this, InitialNavigateAsync, OnInitialNavigationFailedAsync);
+        Navigator.HookWindowClosedEvents(this);
+    }
+
+    private static void ConfigureNavigator(NavigatorBuilder builder)
+    {
+        builder.Services = ((App)Application.Current).Services;   // the same root services as the main window
+
+        builder.MapRoutedView<DocumentViewModel, DocumentPage>();  // the views and routes that this window shows
+        // ...
+    }
+
+    // InitialNavigateAsync and OnInitialNavigationFailedAsync as in the main window
+}
+```
+
+Each navigator keeps its own route, history, busy state and dialogs, so the windows navigate independently. What they share is what you give them: assign the same service provider to <xref:Singulink.UI.Navigation.INavigatorBuilder.Services> in each window, and a singleton registered there is the same instance in every window (see [Sharing Services Between View Models](dependency-injection.md#registering-root-services)).
 
 ## Mapping Views and Dialogs
 
-- <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapRoutedView``2>: maps a routed view model to a view (typically a `UserControl`). Parent view types must implement <xref:Singulink.UI.Navigation.WinUI.IParentView> (see [Parent Views and Child Navigation](parent-views.md)).
-- <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapDialog``2>: maps a dialog view model to a `ContentDialog`. See [Dialogs](dialogs.md).
+| Method | Maps |
+|---|---|
+| <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapRoutedView``2> | A routed view model to a view, typically a `UserControl`. Parent view types must implement <xref:Singulink.UI.Navigation.WinUI.IParentView> (see [Parent Views and Child Navigation](parent-views.md)). |
+| <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapDialog``2> | A dialog view model to a `ContentDialog` (see [Showing Dialogs](dialogs.md)). |
 
-Both calls validate their arguments: if `TView` doesn't have a parameterless constructor, or if a view model used as a parent doesn't have an <xref:Singulink.UI.Navigation.WinUI.IParentView> view type, the builder throws at startup (before the first navigation happens).
+The view type of both must have a public parameterless constructor, which the compiler checks. If the view of a view model used as a parent doesn't implement <xref:Singulink.UI.Navigation.WinUI.IParentView>, the builder throws at startup, before the first navigation happens.
 
 > [!IMPORTANT]
-> Use `UserControl` (not `Page`) as the base type for views mapped via <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapRoutedView``2>. The framework hosts views inside a `ContentControl` (or another <xref:Singulink.UI.Navigation.WinUI.ViewNavigator> host), not inside a `Frame`, so `Page`-specific navigation events (`OnNavigatedTo`, `OnNavigatedFrom`) never fire. `UserControl` is the recommended base type for routed views; the framework's own <xref:Singulink.UI.Navigation.IRoutedViewModel> lifecycle methods replace anything you'd otherwise hook on `Page`.
+> Use `UserControl`, not `Page`, as the base type of views mapped with <xref:Singulink.UI.Navigation.WinUI.NavigatorBuilder.MapRoutedView``2>. The `Page` events `OnNavigatedTo` and `OnNavigatedFrom` never fire for them.
+
+The framework hosts views inside a `ContentControl` (or another <xref:Singulink.UI.Navigation.WinUI.ViewNavigator> host), not inside a `Frame`, which is why the `Page` navigation events don't fire. The lifecycle methods of <xref:Singulink.UI.Navigation.IRoutedViewModel> replace anything you would otherwise hook on `Page`.
 
 ## Hooking System Events
 
-Three optional hooks integrate the navigator with OS-level and window lifetime behaviors:
+Three optional hooks connect the navigator to the operating system and the window's lifetime. Most applications want all three in their main window:
 
-#### HookSystemNavigationRequests()
+| Hook | Does |
+|---|---|
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowActivatedEvent*> | Runs the initial navigation when the window is first activated, and sends a failed deep link to a fallback action |
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.HookSystemNavigationRequests> | Turns system back gestures into back requests (see [System Back and Forward](#system-back-and-forward)) |
+| <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> | Asks the active view models before the window closes (see [Graceful Shutdown](#graceful-shutdown)) |
 
-Subscribes to `SystemNavigationManager.BackRequested` on platforms that provide it (Uno mobile, WASM), translating system back gestures into <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemBackRequest> calls on the navigator. On Windows it's a no-op since Windows does not expose a system back button.
+#### Initial Navigation
 
-#### HookWindowClosedEvents(Window window)
+<xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowActivatedEvent*> defers the initial navigation until the window is first activated. That is the right point in the WinUI and Uno lifecycle to navigate: the XAML root is ready and dispatcher work runs reliably. The hook runs the initial navigation only once. If the initial action throws a <xref:Singulink.UI.Navigation.NavigationRouteException>, the hook passes it to the fallback action, which can show an error and fall back to a known-good route when a deep link can't be resolved.
 
-Intercepts the window close event and runs <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> before letting the window actually close. This gives active view models a chance to cancel (e.g. unsaved changes prompts). See [Guards and Redirects](guards-and-redirects.md) for more detail.
+> [!IMPORTANT]
+> Call it **before** the window is activated. Navigating from the window constructor, or with `_ = SomeAsync()` fire-and-forget, is unreliable; use this hook instead.
 
-On WebAssembly this hook installs a browser `beforeunload` guard so that closing the tab, refreshing the page, or navigating to an external URL still consults active-route guards. Because `beforeunload` requires a synchronous decision, asynchronous guard implementations fall back to the browser's native "Leave Site?" prompt - see [Guards and Redirects: WebAssembly](guards-and-redirects.md#webassembly-browser-tab-close-refresh-and-external-navigation) for details.
+#### System Navigation Requests
 
-#### HookWindowActivatedEvent(Window, initialNavigationAction, fallbackAction)
+<xref:Singulink.UI.Navigation.WinUI.Navigator.HookSystemNavigationRequests> subscribes to `SystemNavigationManager.BackRequested` on platforms that provide it (Uno mobile, WASM), and turns system back gestures into <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemBackRequest> calls on the navigator. On Windows it does nothing, since Windows has no system back button.
 
-Defers initial navigation until the window is first activated, which is the correct point in the WinUI / Uno lifecycle to navigate (the XAML root is fully ready and dispatcher work runs reliably). The hook also ensures the initial navigation runs only once and routes any <xref:Singulink.UI.Navigation.NavigationRouteException> thrown by the initial action into the supplied fallback action. This is useful for showing an error message and falling back to a known-good route when a deep link can't be resolved.
+#### Window Closing
 
-Must be called **before** the window is activated. Trying to navigate from the window constructor or via `_ = SomeAsync()` fire-and-forget is unreliable; use this hook instead.
+<xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> intercepts the window's close event and runs <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> before letting the window close. This gives the active view models a chance to cancel, e.g. with an unsaved changes prompt. On WebAssembly it also installs a browser `beforeunload` guard, so that closing the tab, refreshing the page or navigating to an external URL still asks the active route's guards. Asynchronous guards fall back to the browser's native "Leave Site?" prompt there; see [Closing the Tab, Refreshing and Leaving the Site](webassembly.md#closing-the-tab-refreshing-and-leaving-the-site).
 
-Most applications want all three hooks enabled in their main window.
+#### Mouse Back and Forward Buttons
 
-#### Mouse Back / Forward Buttons
+The navigator handles the thumb buttons on most mice (XButton1 and XButton2) automatically, with no configuration. They call <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemBackRequest> and <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemForwardRequest> respectively.
 
-XButton1 / XButton2 (the thumb buttons on most mice) are handled automatically by the navigator; no configuration is needed. Pressing them dispatches to <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemBackRequest> / <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemForwardRequest> respectively.
+## System Back and Forward
 
-## WebAssembly / Browser Deep Links
-
-On WASM, browsers deep-link to specific routes by setting the URL before the app loads. Retrieve the initial route with the `Navigator.GetBrowserRoute()` static helper:
-
-```csharp
-#if __WASM__
-    string route = Navigator.GetBrowserRoute();   // e.g. "/r/my-repo/document/42"
-#endif
-```
-
-Then pass it to <xref:Singulink.UI.Navigation.INavigator.NavigateAsync*> as the application's initial navigation. The navigator keeps the browser URL synchronized with <xref:Singulink.UI.Navigation.INavigator.CurrentRoute> automatically thereafter, so back / forward browser buttons, shareable URLs, and bookmarks all work out of the box.
-
-#### Hosting Under a Sub-Folder
-
-Routes are always written to and read from the browser URL relative to the site path the application is hosted under, which is exposed as `Navigator.BrowserBasePath`. The value comes from the Uno `WasmShellWebAppBasePath` MSBuild property (the bootstrapper passes it to managed code through the `UNO_BOOTSTRAP_WEBAPP_BASE_PATH` environment variable), so an application hosted at `https://example.com/app/` only needs that property set:
-
-```xml
-<PropertyGroup>
-  <WasmShellWebAppBasePath>/app/</WasmShellWebAppBasePath>
-</PropertyGroup>
-```
-
-With that in place a deep link to `https://example.com/app/r/my-repo/document/42` yields the route `/r/my-repo/document/42` from `GetBrowserRoute()`, and navigating to that route writes `/app/r/my-repo/document/42` to the address bar. Routes themselves never include the base path. The Uno.Sdk defaults the property to `/`, which is correct for an application hosted at the site root; a relative value such as `./` is resolved against the folder the page was loaded from.
-
-The web server must also serve the application's `index.html` for any route under the base path (an SPA fallback rewrite), otherwise refreshing or sharing a deep link returns a 404. The `web.config` and `staticwebapp.config.json` files generated by the Uno templates do this.
-
-## Tuning Caching
-
-View models that opt into caching (see [Caching](view-models.md#caching)) are retained in memory along with their views for a limited number of back-stack and forward-stack entries; past that depth they are recreated if navigated to again. The default values are exposed as constants on <xref:Singulink.UI.Navigation.INavigatorBuilder>: <xref:Singulink.UI.Navigation.INavigatorBuilder.DefaultNavigationStacksSize>, <xref:Singulink.UI.Navigation.INavigatorBuilder.DefaultMaxBackStackCachedDepth>, and <xref:Singulink.UI.Navigation.INavigatorBuilder.DefaultMaxForwardStackCachedDepth>. They can be overridden via:
+On platforms where the OS or the browser has back and forward gestures (Android, iOS, WASM, some desktops), hook them with <xref:Singulink.UI.Navigation.WinUI.Navigator.HookSystemNavigationRequests> (see above). The concrete navigator handles them with <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemBackRequest> and <xref:Singulink.UI.Navigation.NavigatorCore.HandleSystemForwardRequest>. These are host operations, so they are deliberately not part of <xref:Singulink.UI.Navigation.INavigator>, which view models use:
 
 ```csharp
-builder.ConfigureNavigationStacks(
-    maxSize: 30,               // max entries in each stack
-    maxBackCachedDepth: 10,    // keep the 10 most-recent back entries materialized
-    maxForwardCachedDepth: 5);
+bool handled = _navigator.HandleSystemBackRequest();
+bool handled = _navigator.HandleSystemForwardRequest();
 ```
 
-See <xref:Singulink.UI.Navigation.INavigatorBuilder.ConfigureNavigationStacks(System.Int32,System.Int32,System.Int32)> in the API reference for full details. Cached entries retain their view and view model instances; entries beyond the cached depth release those references but stay in the stack (by URL), and will be re-materialized with fresh view model instances if navigated to again.
+A back request returns `true` if any of these happened:
+
+- a dialog was dismissed;
+- a light-dismiss popup was closed;
+- a navigation is in progress;
+- a back navigation was started.
+
+This follows the convention the OS expects: returning `false` lets the OS take its default action, such as closing the app.
+
+## Graceful Shutdown
+
+<xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> tries to close the navigator gracefully by asking each active view model whether it is ready to unload, through the same guard methods as a navigation:
+
+```csharp
+if (await _navigator.TryShutDownAsync())
+{
+    // safe to close the window
+}
+else
+{
+    // a view model requested cancellation (e.g. unsaved changes prompt)
+}
+```
+
+<xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> calls it for you when the user closes the window (see [Window Closing](#window-closing)).
 
 </div>

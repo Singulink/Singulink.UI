@@ -34,7 +34,7 @@ Styles with a `FontIcon` target type apply to <xref:Singulink.UI.Icons.WinUI.Aut
 
 ### Displaying Icons
 
-Use <xref:Singulink.UI.Icons.WinUI.AutoDirectionFontIcon> wherever a `FontIcon` is accepted. Its `Glyph` property takes an icon from the generated pack and it displays the right-to-left glyph automatically whenever its effective flow direction is right-to-left:
+Use <xref:Singulink.UI.Icons.WinUI.AutoDirectionFontIcon> wherever a `FontIcon` is accepted. Its `Glyph` property takes an icon from the generated pack, and the element displays the right-to-left glyph automatically whenever its effective flow direction is right-to-left:
 
 ```xml
 xmlns:sui="using:Singulink.UI.Icons.WinUI"
@@ -69,9 +69,9 @@ For a `FontIcon` inside a control template or third-party markup that cannot be 
 
 ### Icon Sources
 
-Controls such as `TabViewItem`, `InfoBar` and `IconSourceElement` take an `IconSource` rather than an element. The element a host creates from a `FontIconSource` is a plain `FontIcon` that only knows a single glyph string, so the choice between the regular and right-to-left glyph has to be made by the source, and a source is not part of the visual tree, so it has no flow direction of its own to read.
+Controls such as `TabViewItem`, `InfoBar` and `IconSourceElement` take an `IconSource` rather than an element. The element a host creates from a `FontIconSource` is a plain `FontIcon` that only knows a single glyph string, so the source has to choose between the regular and the right-to-left glyph. But a source is not part of the visual tree, so it has no flow direction of its own to read.
 
-<xref:Singulink.UI.Icons.WinUI.DirectionalFontIconSource> is a `FontIconSource` that takes the icon and a `FlowDirection`. Attach it to the host control with the `AutoDirection.IconSource` attached property instead of setting `IconSource` directly, and the direction is kept in sync with the control, so the icon follows the flow direction like `AutoDirectionFontIcon` does. `TabViewItem`, `InfoBar` and `IconSourceElement` are supported; setting the property on another control throws. Use a separate source instance for each control.
+<xref:Singulink.UI.Icons.WinUI.DirectionalFontIconSource> is a `FontIconSource` that takes the icon and a `FlowDirection`. Attach it to the host control with the `AutoDirection.IconSource` attached property instead of setting `IconSource` directly. The attached property keeps the source's direction in sync with the control, so the icon follows the flow direction like `AutoDirectionFontIcon` does:
 
 ```xml
 <TabViewItem Header="Home">
@@ -80,6 +80,8 @@ Controls such as `TabViewItem`, `InfoBar` and `IconSourceElement` take an `IconS
   </sui:AutoDirection.IconSource>
 </TabViewItem>
 ```
+
+`TabViewItem`, `InfoBar` and `IconSourceElement` are supported; setting the property on another control throws. Use a separate source instance for each control.
 
 The source can also be assigned to `IconSource` directly, with the direction bound to the hosting element or the root:
 
@@ -92,7 +94,14 @@ The source can also be assigned to `IconSource` directly, with the direction bou
 </TabViewItem>
 ```
 
-With this form, a direction change while the icon is showing reaches `IconSourceElement` (which observes the source) but not `TabViewItem` or `InfoBar`: both copy the glyph once when they build their icon element and only rebuild it when the property is assigned again, which is what `AutoDirection.IconSource` does for them. This only matters for apps that switch flow direction at runtime; a direction set before the page is shown works everywhere.
+The two forms differ only when the flow direction changes while the icon is showing:
+
+| Host control | With `AutoDirection.IconSource` | With `IconSource` and a bound `FlowDirection` |
+| --- | --- | --- |
+| `IconSourceElement` | Follows the change | Follows the change, since it observes the source |
+| `TabViewItem`, `InfoBar` | Follows the change | Keeps the old glyph. These controls copy the glyph once, when they build their icon element, and rebuild it only when the property is assigned again. `AutoDirection.IconSource` assigns it again for them. |
+
+This only matters for apps that switch flow direction at runtime; a direction set before the page is shown works everywhere.
 
 ### Code-Behind
 
@@ -106,6 +115,7 @@ AutoDirection.SetIconSource(tabViewItem, new DirectionalFontIconSource { Icon = 
 
 Uno mirrors layout for `FlowDirection` on Skia-rendered heads. On Android, iOS and native WebAssembly the layout is not mirrored, but the inherited `FlowDirection` value still reaches every element, so glyph selection continues to follow it.
 
-Uno's flyouts and menus currently do not adopt the flow direction of their placement target (the popup content stays left-to-right), so icons inside them show their left-to-right glyphs even when the page is right-to-left. WinUI's flyouts follow the target, and icons inside them switch correctly.
+> [!NOTE]
+> Uno's flyouts and menus currently do not adopt the flow direction of their placement target (the popup content stays left-to-right), so icons inside them show their left-to-right glyphs even when the page is right-to-left. WinUI's flyouts follow the target, and icons inside them switch correctly.
 
 </div>

@@ -4,7 +4,7 @@
 
 A parent route doesn't just "contain" its children conceptually; in WinUI/Uno it **hosts** them. The parent view stays mounted while child routes swap in and out of a child content host. This guide shows how to set up parent views correctly.
 
-## The IParentView Interface
+## IParentView Interface
 
 Any view that serves as a parent in the route hierarchy must implement <xref:Singulink.UI.Navigation.WinUI.IParentView>:
 
@@ -24,11 +24,11 @@ public sealed partial class RepoPage : UserControl, IParentView
 }
 ```
 
-<xref:Singulink.UI.Navigation.WinUI.IParentView.CreateChildViewNavigator> returns a <xref:Singulink.UI.Navigation.WinUI.ViewNavigator> built around a content control where the child view will be hosted. The navigator calls this method once per materialization of the parent view, typically the first time the parent is navigated to.
+<xref:Singulink.UI.Navigation.WinUI.IParentView.CreateChildViewNavigator> returns a <xref:Singulink.UI.Navigation.WinUI.ViewNavigator> built around the content control that will host the child view. The navigator calls this method each time it materializes the parent view, typically the first time the app navigates to the parent.
 
-The builder validates at startup that any view model registered as a parent has a view type implementing <xref:Singulink.UI.Navigation.WinUI.IParentView>, so you cannot forget to implement it.
+At startup, the builder checks that the view of every view model registered as a parent implements <xref:Singulink.UI.Navigation.WinUI.IParentView>, so you cannot forget to implement it.
 
-## The Parent's XAML
+## Parent View's XAML
 
 A parent view's XAML typically reserves a named container for child content, alongside any parent-level chrome (navigation bars, headers, etc.):
 
@@ -70,18 +70,18 @@ The child host is typically a `ContentControl` with stretched content alignment,
 
 ## How Child Navigation Works
 
-When a child route is navigated to, the navigator:
+When the app navigates to a child route, the navigator:
 
 1. Materializes the parent view and its view model (if not already active).
 2. Calls <xref:Singulink.UI.Navigation.WinUI.IParentView.CreateChildViewNavigator> on the parent view to get the child host.
 3. Materializes the child view and view model.
 4. Sets the child view as the active view inside the parent's child navigator.
 
-When navigating between sibling child routes under the same parent, only step 3 and 4 happen; the parent view stays mounted and receives <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync*> notifications (see [Routed View Models and Lifecycle](view-models.md)).
+When the app navigates between sibling child routes under the same parent, only steps 3 and 4 happen. The parent view stays mounted, and the parent view model receives <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync*> notifications (see [Routed View Models and Lifecycle](view-models.md)).
 
 ## Multi-Level Parents
 
-The same pattern composes recursively. A child view can itself be a parent by implementing <xref:Singulink.UI.Navigation.WinUI.IParentView>. Its <xref:Singulink.UI.Navigation.WinUI.IParentView.CreateChildViewNavigator> returns a view navigator for its own grandchild content host. There is no depth limit; each level participates in the same materialize-once-and-swap-children lifecycle.
+The same pattern composes recursively. A child view can itself be a parent by implementing <xref:Singulink.UI.Navigation.WinUI.IParentView>. Its <xref:Singulink.UI.Navigation.WinUI.IParentView.CreateChildViewNavigator> returns a view navigator for its own content host, which shows the grandchild. There is no depth limit; each level participates in the same materialize-once-and-swap-children lifecycle.
 
 ## Navigation Commands from the Parent
 
@@ -96,6 +96,6 @@ public partial class RepoViewModel : ObservableObject, IRoutedViewModel<string>
 }
 ```
 
-Combined with the [Routes class pattern](defining-routes.md#the-routes-class-pattern), this gives you strongly-typed navigation buttons throughout the parent view without any magic strings. See <xref:Singulink.UI.Navigation.IConcreteChildRoutePart`1> and <xref:Singulink.UI.Navigation.INavigator.NavigatePartialAsync*> for details.
+Combined with the [Routes class pattern](defining-routes.md#routes-class-pattern), this gives you strongly-typed navigation buttons throughout the parent view without any magic strings. See <xref:Singulink.UI.Navigation.IConcreteChildRoutePart`1> and <xref:Singulink.UI.Navigation.INavigator.NavigatePartialAsync*> for details.
 
 </div>

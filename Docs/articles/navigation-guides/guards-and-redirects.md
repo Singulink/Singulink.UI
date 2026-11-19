@@ -1,15 +1,15 @@
 <div class="article">
 
-# Guards and Redirects
+# Guarding and Redirecting Navigations
 
-Routed view models can veto navigations away from them, or redirect navigations to them. This guide covers the guard and redirect APIs and shows common patterns like confirm-on-unsaved-changes and default-child redirects.
+Routed view models can veto navigations away from them, or redirect navigations to them. This guide covers the guard and redirect APIs, and the common patterns: confirming unsaved changes, sending a signed-out user to the login page and redirecting a parent to its default child.
 
 ## Cancelling a Navigation
 
-<xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatingAwayAsync(Singulink.UI.Navigation.NavigatingArgs)> and <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatingAsync(Singulink.UI.Navigation.NavigatingArgs)> are invoked before any navigation that would unmount the view model. Either can set <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel> to `true` to veto the navigation:
+A view model guards a navigation by setting <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel> to `true` in one of its two guard methods:
 
 ```csharp
-public override async Task OnNavigatingAwayAsync(NavigatingArgs args)
+public async Task OnNavigatingAwayAsync(NavigatingArgs args)
 {
     if (!HasUnsavedChanges)
         return;
@@ -19,24 +19,32 @@ public override async Task OnNavigatingAwayAsync(NavigatingArgs args)
         "Unsaved Changes",
         DialogButtonLabels.YesNo);
 
-    if (result != 0)
+    if (result != 0)            // anything but "Yes" keeps the user here
         args.Cancel = true;
 }
 ```
 
-- <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatingAwayAsync*> fires only when **this** view model is being unmounted (its route part is changing).
-- <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatingAsync*> fires for **any** navigation involving the current route, including sibling child swaps. Use it on parent view models to guard the whole subtree.
+| Guard method | Fires |
+|---|---|
+| <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatingAwayAsync(Singulink.UI.Navigation.NavigatingArgs)> | Only when **this** view model is being unmounted (its route part is changing) |
+| <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatingAsync(Singulink.UI.Navigation.NavigatingArgs)> | For **any** navigation away from the current route, including a swap of sibling children. Use it on a parent view model to guard the whole subtree. |
 
-<xref:Singulink.UI.Navigation.NavigatingArgs.NavigationType> indicates whether the navigation is a `Normal`, `Back`, `Forward` or `Refresh` operation (see <xref:Singulink.UI.Navigation.NavigationType>). Use this to allow back/forward to bypass the guard if appropriate:
+Both may `await` work, including dialogs.
+
+#### Deciding by the Kind of Navigation
+
+<xref:Singulink.UI.Navigation.NavigatingArgs.NavigationType> says whether the navigation is a `New`, `Back`, `Forward` or `Refresh` operation (see <xref:Singulink.UI.Navigation.NavigationType>). Use it to let back and forward bypass the guard, if that suits the app:
 
 ```csharp
-if (args.NavigationType == NavigationType.Normal && HasUnsavedChanges)
+if (args.NavigationType == NavigationType.New && HasUnsavedChanges)
 {
-    // only guard normal navigations
+    // only guard new navigations, not back, forward or refresh
 }
 ```
 
-<xref:Singulink.UI.Navigation.NavigatingArgs.TargetRoute> is the route being navigated to, so a guard can decide based on the destination rather than just the kind of navigation. It is `null` when the navigator is shutting down (e.g. the window is closing or the browser tab is unloading), since there is no destination in that case:
+#### Deciding by the Destination
+
+<xref:Singulink.UI.Navigation.NavigatingArgs.TargetRoute> is the route being navigated to, so a guard can decide by the destination rather than just the kind of navigation. It is `null` when the navigator is shutting down (e.g. the window is closing or the browser tab is unloading), since there is no destination then:
 
 ```csharp
 public async Task OnRouteNavigatingAsync(NavigatingArgs args)
@@ -50,50 +58,15 @@ public async Task OnRouteNavigatingAsync(NavigatingArgs args)
 }
 ```
 
-### WebAssembly: Browser Tab Close, Refresh, and External Navigation
-
-In-app navigation (including the browser back / forward buttons) goes through the navigator's normal asynchronous pipeline, so <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatingAwayAsync*> and <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatingAsync*> can freely `await` work such as confirmation dialogs.
-
-Closing the tab, refreshing the page, or navigating to an external URL is different. The browser delivers these as a `beforeunload` event which requires a **synchronous** decision; the navigator cannot await your guard methods. The navigator still invokes the guards synchronously, but if any guard on a view model in the active route does not complete synchronously, the navigator must block the unload immediately and the browser shows its native prompt:
-
-> Leave Site? Changes you made may not be saved.
-
-The wording is browser-controlled and cannot be customized. If the user chooses to leave, the app is terminated immediately - any async work started by the guard is abandoned. If the user chooses to stay, the in-flight guard task continues running to completion in the background, so a subsequent close attempt may complete synchronously without prompting.
-
-Key points:
-
-- The fallback prompt is triggered if **any** <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatingAwayAsync*> or <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatingAsync*> implementation on **any** active-route view model goes async (i.e. awaits an incomplete task), regardless of whether the view model would have set <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel>.
-- A guard that completes synchronously - whether by returning <xref:System.Threading.Tasks.Task.CompletedTask>, by being an `async` method that never awaits an incomplete task, or by synchronously setting <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel> to `true` - is fully respected and produces no prompt unless <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel> is `true`.
-- The guard is only installed when <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> has been called (see [WinUI / Uno Setup](winui-setup.md#hookwindowclosedeventswindow-window)).
-
-For view models that need to behave well across both paths, cache dirty state synchronously and set <xref:Singulink.UI.Navigation.NavigatingArgs.Cancel> from a synchronous code path. Async confirmation dialogs can still be used; they will be honored on the in-app navigation path and gracefully degrade to the native prompt on tab close / refresh:
-
-```csharp
-public override async Task OnNavigatingAwayAsync(NavigatingArgs args)
-{
-    if (!HasUnsavedChanges)
-        return;
-
-    // On WASM tab-close / refresh, the browser's native "Leave Site?" prompt is
-    // shown first because this method goes async. If the user chooses to leave,
-    // the app is terminated immediately; otherwise, execution continues here and
-    // the dialog below is shown.
-    int result = await this.Navigator.ShowMessageDialogAsync(
-        "You have unsaved changes. Discard them?",
-        "Unsaved Changes",
-        DialogButtonLabels.YesNo);
-
-    if (result != 0)
-        args.Cancel = true;
-}
-```
+> [!NOTE]
+> In a browser, closing the tab or refreshing the page cannot wait for an async guard, so a guard that awaits shows the browser's own "Leave Site?" prompt instead. See [Running in the Browser](webassembly.md#closing-the-tab-refreshing-and-leaving-the-site).
 
 ## Redirecting a Navigation
 
-<xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatedToAsync(Singulink.UI.Navigation.NavigationArgs)> and <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync(Singulink.UI.Navigation.NavigationArgs)> run after the view model has been materialized but before the user can interact with it. Setting <xref:Singulink.UI.Navigation.NavigationArgs.Redirect> causes the navigator to immediately perform a different navigation.
+<xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatedToAsync(Singulink.UI.Navigation.NavigationArgs)> and <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync(Singulink.UI.Navigation.NavigationArgs)> run after the view model has been materialized, but before the user can interact with it. Setting <xref:Singulink.UI.Navigation.NavigationArgs.Redirect> makes the navigator cancel the rest of the navigation and perform a different one once the method's task completes. The cancelled navigation does not appear in the history.
 
 ```csharp
-public override Task OnNavigatedToAsync(NavigationArgs args)
+public Task OnNavigatedToAsync(NavigationArgs args)
 {
     if (!_session.IsAuthenticated)
     {
@@ -104,7 +77,7 @@ public override Task OnNavigatedToAsync(NavigationArgs args)
 }
 ```
 
-The <xref:Singulink.UI.Navigation.Redirect> class provides static factory methods that mirror the navigator's own APIs:
+The <xref:Singulink.UI.Navigation.Redirect> class has static factory methods that mirror the navigator's own APIs:
 
 | Factory | Equivalent |
 |---|---|
@@ -116,10 +89,10 @@ The <xref:Singulink.UI.Navigation.Redirect> class provides static factory method
 
 ## Default Child Redirect Pattern
 
-A parent view model often wants to redirect to a default child when the user navigates to the parent alone:
+A parent view model usually wants to show a default child when the user navigates to the parent alone. Do it in <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync*>:
 
 ```csharp
-public override Task OnRouteNavigatedAsync(NavigationArgs args)
+public Task OnRouteNavigatedAsync(NavigationArgs args)
 {
     // Only redirect when the navigation stops at this parent (no child specified).
     if (!args.HasChildNavigation)
@@ -131,17 +104,20 @@ public override Task OnRouteNavigatedAsync(NavigationArgs args)
 }
 ```
 
-<xref:Singulink.UI.Navigation.NavigationArgs.HasChildNavigation> is `true` when the navigation target includes a descendant route beneath this view model; skipping the redirect in that case avoids overriding the user's intended destination.
+<xref:Singulink.UI.Navigation.NavigationArgs.HasChildNavigation> is `true` when the navigation continues to a child of this view model. Skipping the redirect then keeps the user's intended destination.
 
-## Graceful Shutdown
+> [!TIP]
+> Use <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync*> for this, not <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatedToAsync*>. The parent may already be active when the user navigates to it alone, for example from one of its children. Only <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnRouteNavigatedAsync*> runs again then.
 
-The guard methods are also consulted by <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> (see [Navigating](navigating.md#graceful-shutdown)). The WinUI navigator provides <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> which ties everything together:
+## Guards on Shutdown
+
+The navigator also calls the guard methods when it shuts down with <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync>. The WinUI navigator's <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> ties this to the window:
 
 ```csharp
 var navigator = new Navigator(MainContent, ConfigureNavigator);
 navigator.HookWindowClosedEvents(this);   // 'this' is the Window
 ```
 
-When the user closes the window, the navigator intercepts the close event, runs <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> (which calls guards on each active view model), and only actually closes the window if all guards allow. This provides unsaved-changes prompts on window close without any extra manaul wiring.
+When the user closes the window, the navigator intercepts the close, runs <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> (which calls the guards of each active view model), and closes the window only if all of them allow it. So your unsaved-changes prompts also run when the user closes the window, with no extra wiring. See [Graceful Shutdown](winui-setup.md#graceful-shutdown).
 
 </div>

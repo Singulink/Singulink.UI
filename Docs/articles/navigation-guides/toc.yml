@@ -1,26 +1,71 @@
-- name: Getting Started
-  href: getting-started.md
-- name: Defining Routes
-  href: defining-routes.md
-- name: Routed View Models and Lifecycle
-  href: view-models.md
-- name: Navigating
-  href: navigating.md
-- name: Parent Views and Child Navigation
-  href: parent-views.md
+- name: Start Here
+  items:
+  - name: Getting Started
+    href: getting-started.md
+
+  - name: How Navigation Fits Together
+    href: how-it-fits-together.md
+
+- name: Building Pages
+  items:
+  - name: Defining Routes
+    href: defining-routes.md
+
+  - name: Route Parameters and Query Strings
+    href: route-parameters.md
+
+  - name: Routed View Models and Lifecycle
+    href: view-models.md
+
+  - name: Navigating
+    href: navigating.md
+
+  - name: Parent Views and Child Navigation
+    href: parent-views.md
+
 - name: Dialogs
-  href: dialogs.md
-- name: Guards and Redirects
-  href: guards-and-redirects.md
-- name: Dependency Injection
-  href: dependency-injection.md
-- name: TaskRunner
-  href: task-runner.md
-- name: Testing View Models
-  href: testing.md
-- name: Upgrading to 7.1
-  href: upgrading-to-v7.1.md
-- name: Upgrading to 7.0
-  href: upgrading-to-v7.md
-- name: WinUI / Uno Setup
-  href: winui-setup.md
+  items:
+  - name: Showing Dialogs
+    href: dialogs.md
+
+  - name: Dialog Buttons, Escape and Back
+    href: dialog-buttons.md
+
+- name: Common Tasks
+  items:
+  - name: Guarding and Redirecting Navigations
+    href: guards-and-redirects.md
+
+  - name: Sharing Services Between View Models
+    href: dependency-injection.md
+
+  - name: Keeping View Models Alive
+    href: caching-and-pinning.md
+
+  - name: Busy State and Background Work
+    href: task-runner.md
+
+  - name: Testing View Models
+    href: testing.md
+
+- name: Hosting the Navigator
+  items:
+  - name: WinUI / Uno Setup
+    href: winui-setup.md
+
+  - name: Running in the Browser
+    href: webassembly.md
+
+- name: Fixing Common Problems
+  href: troubleshooting.md
+
+- name: Upgrading
+  items:
+  - name: Upgrading to 8.0
+    href: upgrading-to-8.md
+
+  - name: Upgrading to 7.1
+    href: upgrading-to-v7.1.md
+
+  - name: Upgrading to 7.0
+    href: upgrading-to-v7.md

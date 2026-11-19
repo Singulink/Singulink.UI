@@ -1,8 +1,9 @@
 - name: Home
   href: index.md
-- name: Navigation Guides
+# The section folders keep their old names (navigation-guides, icon-guides) because published package readmes link to pages in them.
+- name: Navigation
   href: articles/navigation-guides/
-- name: Icon Guides
+- name: Icons
   href: articles/icon-guides/
 - name: API Documentation
   # Keep this as api/index.html, even though docfx warns "Invalid file link:(~/api/index.html)": it opens the API landing page with all the namespaces listed

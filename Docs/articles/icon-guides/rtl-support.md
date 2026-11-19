@@ -33,10 +33,10 @@ The framework packages do this for you based on the element's effective flow dir
 | Windows Forms | | `GetGlyph` with the control's `RightToLeft` |
 | Blazor / other | | `GetGlyph` with the framework's layout direction |
 
-Explicit direction exists where the framework creates the visual itself from a description object (an icon source or image source) that has no place in the visual tree and therefore no flow direction of its own. Bind its direction to the hosting page or element.
+Explicit direction exists where the framework creates the visual itself from a description object, an icon source or an image source. That object has no place in the visual tree, and therefore no flow direction of its own, so bind its direction to the hosting page or element.
 
 ### Binding Glyphs Directly
 
-The generated members convert to their regular glyph string through `ToString()`, so binding one straight to a string property such as `FontIcon.Glyph` or `TextBlock.Text` works and is fine for apps that never run right-to-left. It always yields the left-to-right glyph, which is the only difference from using the framework packages.
+The generated members convert to their regular glyph string through `ToString()`, so binding one straight to a string property such as `FontIcon.Glyph` or `TextBlock.Text` works and is fine for apps that never run right-to-left. Such a binding always yields the left-to-right glyph, which is the only difference from using the framework packages.
 
 </div>

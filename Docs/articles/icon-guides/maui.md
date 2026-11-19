@@ -27,7 +27,7 @@ xmlns:icons="clr-namespace:MyApp"
 
 ### Left-to-Right Only Apps
 
-An app that never runs right-to-left does not need the attached property: bind the generated member to a `Label` with the icon font applied. Bindings convert it to its glyph string, and it always shows the left-to-right glyph. The same works for `FontImageSource.Glyph` in place of `DirectionalFontImageSource` below.
+An app that never runs right-to-left does not need the attached property: bind the generated member to a `Label` with the icon font applied. Bindings convert the member to its glyph string, which is always the left-to-right glyph. The same works for `FontImageSource.Glyph` in place of `DirectionalFontImageSource` below.
 
 ```xml
 <Label Text="{Binding Source={x:Static icons:FontIcons.Back}}" FontFamily="IconFont" FontSize="20" />

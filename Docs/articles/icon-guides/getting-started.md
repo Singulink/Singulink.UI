@@ -2,15 +2,21 @@
 
 # Getting Started
 
-**Icon Pack Builder** creates trimmed, strongly-typed font icon packs for your application from the [Seagull Fluent Icons](https://github.com/davidxuang/FluentIcons) font, a single-font build of Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). You pick the icons and variants your app uses, and the builder exports:
-
-- A **subset font** (`.otf`) containing only the glyphs you selected, typically a few tens of kilobytes instead of over a megabyte.
-- A **generated C# class** with a static member per icon, so icons are referenced by name and the compiler catches typos.
-- A **CSS stylesheet** and a **JavaScript module** (with TypeScript declarations) for using the same pack in web apps. See [Other Platforms](other-platforms.md#web-apps).
-
-Right-to-left versions of directional icons are included automatically (see [Right-to-Left Support](rtl-support.md)), and the small **Singulink.UI.Icons** support packages display the correct glyph for the current flow direction in each UI framework.
+**Icon Pack Builder** creates trimmed, strongly-typed font icon packs for your application from the [Seagull Fluent Icons](https://github.com/davidxuang/FluentIcons) font, a single-font build of Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). You pick the icons and variants your app uses, and the builder exports a small font and a C# class to use them by name. This page gets a first icon on screen.
 
 ![Icon Pack Builder](../../images/icon-pack-builder.png)
+
+### How It Works
+
+An export of the builder contains:
+
+| File | What it is |
+|---|---|
+| A **subset font** (`.otf`) | Only the glyphs you selected, typically a few tens of kilobytes instead of over a megabyte |
+| A **generated C# class** | A static member per icon, so icons are referenced by name and the compiler catches typos |
+| A **CSS stylesheet** and a **JavaScript module** (with TypeScript declarations) | The same pack for web apps (see [Web Apps and Blazor](web-apps.md)) |
+
+Right-to-left versions of directional icons are included automatically (see [Right-to-Left Support](rtl-support.md)), and the small **Singulink.UI.Icons** support packages display the correct glyph for the current flow direction in each UI framework.
 
 ### Packages
 
@@ -24,85 +30,57 @@ Right-to-left versions of directional icons are included automatically (see [Rig
 
 Reference the base package from projects that only need to refer to icons (for example a view model project) and the framework package from the UI project.
 
-Each package has its own version. The base package's major version is Icon Pack Builder's output format: any 1.x Icon Pack Builder generates code for any 1.x base package. A framework package's major version follows its framework, such as Uno Platform for **Singulink.UI.Icons.WinUI** (see [WinUI and Uno Platform](winui.md)), and every framework package depends on base package 1.x.
+Each package has its own version. The base package's major version is Icon Pack Builder's output format: any 1.x Icon Pack Builder generates code for any 1.x base package. A framework package's major version follows its framework, such as Uno Platform for **Singulink.UI.Icons.WinUI** (see [WinUI and Uno Platform](winui.md)). Every framework package depends on base package 1.x.
 
-### Building an Icon Pack
+## Your First Icon
 
-The quickest way to try Icon Pack Builder is the **[browser version](https://iconpackbuilder.singulink.com/)**, which needs nothing installed: projects are kept in the browser's local storage (or opened from a `.ipproj` file on your computer) and exports download as a zip containing the font, the generated files and the project file. The first export also downloads the font subsetter, about 10 MB.
+#### 1. Build a pack
 
-For day-to-day use, Icon Pack Builder is distributed as a .NET global tool that runs on Windows, macOS and Linux:
+Open the **[browser version](https://iconpackbuilder.singulink.com/)** of Icon Pack Builder, which needs nothing installed. Create a project named `MyApp.FontIcons`, search for an icon such as "save", tick the **Regular** variant and export. The download is a zip with the font, the generated files and the project file.
 
-```
-dotnet tool install -g Singulink.IconPackBuilder
-```
+[Building an Icon Pack](building-a-pack.md) covers the other ways to run the builder and everything the editor can do.
 
-Run `iconpackbuilder` to open the start screen, or pass a project file to open it directly:
-
-```
-iconpackbuilder MyApp.FontIcons.ipproj
-```
-
-`iconpackbuilder --register-file-association` makes `.ipproj` files open in the builder from the file explorer (Windows and Linux, current user only).
-
-If you work in Visual Studio Code, the **[Singulink Icon Pack Builder extension](https://marketplace.visualstudio.com/items?itemName=Singulink.singulink-icon-pack-builder)** opens `.ipproj` files in the same editor inside VS Code: the project is a regular document with dirty state, save and undo, **Icon Pack Builder: New Icon Pack Project...** creates projects, and exports are written next to the project with the bundled font subsetter, so no .NET SDK or Python is needed. Packages are published for Windows (x64), macOS (Intel and Apple Silicon) and Linux (x64 and Arm64).
-
-The source lives in the [IconPackBuilder](https://github.com/Singulink/Singulink.UI/tree/main/IconPackBuilder) folder of the repository, which also builds a native WinAppSDK head for Windows and the WebAssembly head that powers both the browser version and the extension.
-
-1. **Create a project.** The project name must be in `Namespace.Class` format, for example `MyApp.FontIcons`. This becomes the namespace and class name of the generated code. The project is saved as a small JSON `.ipproj` file that you can commit alongside your app. The builder never locks the file, and reloads it if it changes on disk (for example after a branch switch), so it is safe to keep open while you work.
-2. **Find icons.** The filter matches icon names and the metaphors (keywords) from Microsoft's icon metadata, so searching for "trash" finds Delete and "house" finds Home. The description of the selected icon is shown in the side panel. Use the variant dropdown to browse a single variant (Regular, Filled, Color or Light), **With RTL Only** to see icons that have a distinct right-to-left glyph, and **Included Only** to review your selection.
-3. **Select variants.** Tick the variants you need for each icon. Each ticked variant becomes a member of the generated class: the first variant of the source (Regular) uses the icon name on its own, other variants append the variant name, e.g. `Save` and `SaveFilled`.
-4. **Rename if needed.** The export name defaults to the icon's identifier. Override it to give an icon an app-specific name, e.g. export `Alert` as `Notifications`.
-5. **Save and export.** Export writes a `<ProjectName>_Export` folder beside the project file containing the subset font `<ProjectName>.otf`, the generated `<Class>.cs`, `<Class>.css` and `<Class>.js` (with `<Class>.d.ts`). **File → Export Formats** turns individual outputs off; the selection is saved in the project so scripted exports produce the same files. **Preview** shows the exported icons rendered with the subset font.
-
-The generated class looks like this:
-
-```csharp
-// <auto-generated>
-// Generated by Icon Pack Builder
-// </auto-generated>
-using Singulink.UI.Icons;
-
-namespace MyApp;
-
-public static class FontIcons
-{
-    public static IconGlyph Add { get; } = new(0xF0008);
-    public static IconWithRtlGlyph Back { get; } = new(0xF0048, 0x100048);
-    public static IconGlyph Save { get; } = new(0xF03E4);
-    public static IconGlyph SaveFilled { get; } = new(0xF03E5);
-}
-```
-
-Every member implements <xref:Singulink.UI.Icons.IIconGlyph>, which exposes the code point and glyph string for both flow directions. Icons with a distinct right-to-left glyph are generated as <xref:Singulink.UI.Icons.IconWithRtlGlyph>; all others as <xref:Singulink.UI.Icons.IconGlyph>, whose right-to-left members simply return the regular glyph.
-
-### Adding the Pack to Your App
+#### 2. Add the pack to your app
 
 1. Add the font file to the UI project as an asset (the exact mechanism depends on the framework; see the framework guides).
 2. Add the generated `.cs` file to a project that references **Singulink.UI.Icons**. A shared project works well if view models need to pick icons.
 3. Refer to the font by its family name, **Seagull Fluent Icons**. Subsetting does not change the family name.
 
-If your app never runs right-to-left, the base package is all you need: every generated member converts to its regular glyph string through `ToString()`, so bind it to any text or glyph property, such as `FontIcon.Glyph`, `TextBlock.Text` or `Label.Text`, with the icon font applied (bindings do the conversion; a direct `x:Static` assignment to a string property does not). The framework packages add one thing on top: switching to the right-to-left glyph when the element's flow direction is right-to-left (see [Right-to-Left Support](rtl-support.md)).
+#### 3. Show the icon
 
-Then follow the guide for your UI framework:
+With **Singulink.UI.Icons.WinUI**, for example, and a font family resource named `IconFont` (see [Font Setup](winui.md#font-setup)):
 
-- [WinUI and Uno Platform](winui.md)
-- [WPF](wpf.md)
-- [Avalonia](avalonia.md)
-- [.NET MAUI](maui.md)
-- [Other platforms (Windows Forms, Blazor, ...)](other-platforms.md)
-
-### Updating a Pack
-
-Re-open the `.ipproj`, adjust the selection and export again. Icon identifiers and code points are stable across Seagull releases, so an existing project keeps exporting the same code points when the builder is updated to a newer icon set; new icons simply become available.
-
-### Scripted Exports
-
-The export can also run without the editor, for build scripts and CI:
-
-```
-iconpackbuilder export MyApp.FontIcons.ipproj
+```xml
+<!-- xmlns:sui="using:Singulink.UI.Icons.WinUI" and xmlns:icons="using:MyApp" -->
+<sui:AutoDirectionFontIcon Glyph="{x:Bind icons:FontIcons.Save}" FontFamily="{StaticResource IconFont}" />
 ```
 
-It writes the same export folder as **File → Export** and exits with a non-zero code if the project cannot be exported in full, for example when an icon in the project is missing from the builder's icon source. Combine it with a `git diff --exit-code` on the export folder to verify that committed exports are up to date.
+If your app never runs right-to-left, the base package is all you need. Every generated member converts to its regular glyph string through `ToString()`, so bind it to any text or glyph property, such as `FontIcon.Glyph`, `TextBlock.Text` or `Label.Text`, with the icon font applied. Bindings do the conversion; a direct `x:Static` assignment to a string property does not. The framework packages add one thing on top: the right-to-left glyph when the element's flow direction is right-to-left (see [Right-to-Left Support](rtl-support.md)).
+
+#### 4. Follow the guide for your UI framework
+
+| Framework | Guide |
+|---|---|
+| WinUI 3 and Uno Platform | [WinUI and Uno Platform](winui.md) |
+| WPF | [WPF](wpf.md) |
+| Avalonia | [Avalonia](avalonia.md) |
+| .NET MAUI | [.NET MAUI](maui.md) |
+| Web apps and Blazor | [Web Apps and Blazor](web-apps.md) |
+| Windows Forms and anything else that draws text | [Windows Forms and Other Platforms](other-platforms.md) |
+
+## If an Icon Shows as a Box
+
+| Cause | Fix |
+|---|---|
+| The font is referred to by another name, such as the file name | Use the family name **Seagull Fluent Icons**, which subsetting does not change. Each framework guide shows the font setup. |
+| Windows Forms on an older system, which does not draw the glyphs' surrogate pairs | Use compatible text rendering (see [Rendering Notes](other-platforms.md#rendering-notes)) |
+
+## Next Steps
+
+Here are the pages most readers need next:
+
+- [Building an Icon Pack](building-a-pack.md): the builder's editor, the generated class, updating a pack and exporting in CI.
+- [Right-to-Left Support](rtl-support.md): how directional icons mirror.
+- [WinUI and Uno Platform](winui.md), or the guide for your framework from the table above.
 
 </div>

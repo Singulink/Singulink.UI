@@ -1,14 +1,28 @@
 - name: Getting Started
   href: getting-started.md
+
+- name: Building an Icon Pack
+  href: building-a-pack.md
+
 - name: Right-to-Left Support
   href: rtl-support.md
-- name: WinUI and Uno Platform
-  href: winui.md
-- name: WPF
-  href: wpf.md
-- name: Avalonia
-  href: avalonia.md
-- name: .NET MAUI
-  href: maui.md
-- name: Other Platforms
-  href: other-platforms.md
+
+- name: Using a Pack in Your App
+  items:
+  - name: WinUI and Uno Platform
+    href: winui.md
+
+  - name: WPF
+    href: wpf.md
+
+  - name: Avalonia
+    href: avalonia.md
+
+  - name: .NET MAUI
+    href: maui.md
+
+  - name: Web Apps and Blazor
+    href: web-apps.md
+
+  - name: Windows Forms and Other Platforms
+    href: other-platforms.md

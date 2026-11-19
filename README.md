@@ -2,7 +2,7 @@
 
 [![Chat on Discord](https://img.shields.io/discord/906246067773923490)](https://discord.gg/EkQhJFsBu6)
 
-**UI Toolkit** provides a variety of complimentary MVVM and XAML-based components that help streamline complex UI development scenarios. It is currently focused on WinUI and [Uno Platform](https://github.com/unoplatform/uno) applications but some components are UI framework-agnostic.
+**UI Toolkit** provides a variety of complementary MVVM and XAML-based components that help streamline complex UI development scenarios. It currently focuses on WinUI and [Uno Platform](https://github.com/unoplatform/uno) applications, but some components are UI framework-agnostic.
 
 Details of each component are provided below:
 
@@ -38,7 +38,7 @@ These packages are part of our **Singulink Libraries** collection. Visit https:/
 
 ### Singulink.UI.Icons
 
-**Icon Pack Builder** (in the [IconPackBuilder](https://github.com/Singulink/Singulink.UI/tree/main/IconPackBuilder) folder) generates trimmed, strongly-typed font icon packs from Microsoft's Fluent UI System Icons (via the [Seagull Fluent Icons](https://github.com/davidxuang/FluentIcons) font). Pick the icons and variants your app uses and it exports a subset font containing only those glyphs plus a generated C# class with a member per icon, so icons are referenced by name and the font stays tiny. A CSS stylesheet and a JavaScript module (with TypeScript declarations) are exported alongside for web apps.
+**Icon Pack Builder** (in the [IconPackBuilder](https://github.com/Singulink/Singulink.UI/tree/main/IconPackBuilder) folder) generates trimmed, strongly-typed font icon packs from Microsoft's Fluent UI System Icons (via the [Seagull Fluent Icons](https://github.com/davidxuang/FluentIcons) font). Pick the icons and variants your app uses, and it exports a subset font containing only those glyphs, plus a generated C# class with a member per icon. Your code refers to icons by name, and the font stays tiny. A CSS stylesheet and a JavaScript module (with TypeScript declarations) are exported alongside for web apps.
 
 ![Icon Pack Builder](https://raw.githubusercontent.com/Singulink/Singulink.UI/main/Docs/images/icon-pack-builder.png)
 
@@ -73,7 +73,7 @@ Designed for handling MVVM-based applications with complex deep-linked navigatio
 ✔️ Built-in comprehensive hierarchy aware DI, easy to use with or without an additional DI container for root services  
 ✔️ Full integration with **Singulink.UI.Tasks** ([see below](#singulinkuitasks)) for simple and easy management of busy-state while long running operations are executing on pages or dialogs  
 
-The base library is not tied to any particular UI framework but currently only WinUI/Uno-specific implementations of the base library types are provided via the `Singulink.UI.Navigation.WinUI` package to do the actual navigation and routing in the UI app layer. We may add support for additional UI frameworks in the future.
+The base library is not tied to any particular UI framework. The actual navigation and routing in the UI app layer is currently provided only for WinUI and Uno, by the `Singulink.UI.Navigation.WinUI` package. We may add support for additional UI frameworks in the future.
 
 See the [Navigation Guides](https://www.singulink.com/Docs/Singulink.UI/articles/navigation-guides/getting-started.html) on the documentation site for a tour of the API and common usage patterns. You can also explore the [Playground](https://github.com/Singulink/Singulink.UI/tree/main/Playground) and [Icon Pack Builder](https://github.com/Singulink/Singulink.UI/tree/main/IconPackBuilder) projects for real-world examples.
 
@@ -109,7 +109,7 @@ Uri="{x:Bind c:Uri.Website(Model.WebsiteString)}"
 
 ### Singulink.UI.Tasks
 
-Provides a DI-friendly and UI framework-agnostic task runner/dispatcher with integrated support for managing UI busy-state while tasks are running. Supports running "fire-and-forget" tasks that can be tracked and fully tested with exceptions being propagated back to the UI thread, avoiding frowned upon `async void` methods for things like event handlers.
+Provides a DI-friendly and UI framework-agnostic task runner/dispatcher with integrated support for managing UI busy-state while tasks are running. Supports running "fire-and-forget" tasks that can be tracked and fully tested, with their exceptions propagated back to the UI thread. This avoids frowned-upon `async void` methods for things like event handlers.
 
 **TaskRunner** is fully integrated with **Singulink.UI.Navigation**. [See above](#singulinkuinavigation) for documentation on how it should be used in that scenario.
 
