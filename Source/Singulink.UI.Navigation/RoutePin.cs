@@ -31,7 +31,7 @@ public sealed partial class RoutePin : IDisposable
 
 #if DEBUG
     /// <summary>
-    /// Reports a pin that was dropped without being disposed. Only present in debug builds.
+    /// Finalizes an instance of the <see cref="RoutePin"/> class. Reports a pin that was dropped without being disposed. Only present in debug builds.
     /// </summary>
     ~RoutePin()
     {

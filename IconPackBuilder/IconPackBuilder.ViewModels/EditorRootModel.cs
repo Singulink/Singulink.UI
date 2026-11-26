@@ -160,7 +160,7 @@ public partial class EditorRootModel : ObservableObject, IRoutedViewModel<string
         _iconGroups = [.. iconsSource
             .LoadIconGroups()
             .Select(ig => new IconGroupModel(this, ig))
-            .OrderBy(ig => ig.Info.Name, StringComparer.InvariantCulture)
+            .OrderBy(ig => ig.Info.Name, StringComparer.InvariantCulture),
         ];
 
         _iconGroupsById = _iconGroups.ToFrozenDictionary(ig => ig.Info.Id);

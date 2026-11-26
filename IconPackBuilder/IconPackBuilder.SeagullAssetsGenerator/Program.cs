@@ -329,7 +329,8 @@ internal static partial class Program
                     .Where(m => m.ValueKind is JsonValueKind.String)
                     .Select(m => m.GetString()!.Trim())
                     .Where(m => m.Length > 0)
-                    .Distinct(StringComparer.OrdinalIgnoreCase)];
+                    .Distinct(StringComparer.OrdinalIgnoreCase),
+                ];
             }
 
             var icon = new UpstreamIcon(name, GetOptionalString(root, "description"), metaphors, GetOptionalString(root, "directionType"));

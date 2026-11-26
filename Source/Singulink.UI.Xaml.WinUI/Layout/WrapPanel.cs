@@ -127,9 +127,9 @@ public sealed partial class WrapPanel : Panel
         {
             var line = _lines[item.LineIndex];
 
-            item.Child.Arrange(isHorizontal ?
-                new Rect(item.Offset, line.Offset, item.Length, line.Thickness) :
-                new Rect(line.Offset, item.Offset, line.Thickness, item.Length));
+            item.Child.Arrange(isHorizontal
+                ? new Rect(item.Offset, line.Offset, item.Length, line.Thickness)
+                : new Rect(line.Offset, item.Offset, line.Thickness, item.Length));
         }
 
         return finalSize;

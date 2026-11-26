@@ -575,11 +575,13 @@ partial class NavigatorCore
     private async Task<NavigationResult> NavigateNewAsyncCore(IReadOnlyList<IConcreteRoutePart>? routeParts, string? anchor)
     {
         var currentRoute = CurrentRouteCore;
-        var routeItems = routeParts is not null ? BuildRouteItems(routeParts) : currentRoute?.Items ??
-            throw new InvalidOperationException("Cannot perform partial routing operations before the navigator has a route.");
+        var routeItems = routeParts is not null
+            ? BuildRouteItems(routeParts)
+            : currentRoute?.Items ?? throw new InvalidOperationException("Cannot perform partial routing operations before the navigator has a route.");
 
-        var route = currentRoute is not null && routeItems.SequenceEqual(currentRoute.Items) && anchor == currentRoute.Anchor ?
-            currentRoute : new NavigatorRoute(routeItems, anchor);
+        var route = currentRoute is not null && routeItems.SequenceEqual(currentRoute.Items) && anchor == currentRoute.Anchor
+            ? currentRoute
+            : new NavigatorRoute(routeItems, anchor);
 
         return await NavigateAsyncCore(NavigationType.New, route, () => {
             List<NavigatorRoute>? removedRoutes = null;

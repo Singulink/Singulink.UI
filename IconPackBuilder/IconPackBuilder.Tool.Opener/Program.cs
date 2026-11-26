@@ -38,7 +38,7 @@ catch (Win32Exception ex)
     return 1;
 }
 
-static void ShowError(string message) => _ = MessageBoxW(IntPtr.Zero, message, Caption, 0x10 /* MB_ICONERROR */);
+static void ShowError(string message) => _ = MessageBoxW(nint.Zero, message, Caption, 0x10 /* MB_ICONERROR */);
 
 [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-static extern int MessageBoxW(IntPtr hWnd, string text, string caption, uint type);
+static extern int MessageBoxW(nint hWnd, string text, string caption, uint type);

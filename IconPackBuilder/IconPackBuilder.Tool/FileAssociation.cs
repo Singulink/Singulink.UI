@@ -208,11 +208,11 @@ internal static class FileAssociation
     private static void NotifyWindowsShell()
     {
         // SHCNE_ASSOCCHANGED so Explorer picks up the new association (and icon) without a sign-out.
-        SHChangeNotify(0x08000000, 0x0000, IntPtr.Zero, IntPtr.Zero);
+        SHChangeNotify(0x08000000, 0x0000, nint.Zero, nint.Zero);
     }
 
     [DllImport("shell32.dll")]
-    private static extern void SHChangeNotify(int eventId, int flags, IntPtr item1, IntPtr item2);
+    private static extern void SHChangeNotify(int eventId, int flags, nint item1, nint item2);
 
     private static string GetLinuxDataHome() => Environment.GetEnvironmentVariable("XDG_DATA_HOME") is { Length: > 0 } xdg
         ? xdg

@@ -11,7 +11,7 @@ public partial class MainViewModel : ObservableObject, IRoutedViewModel, IMessag
         new("Home", Routes.Main.HomeChild),
         new("Dialog Test", Routes.Main.DialogTestChild),
         new("Parameters Test", Routes.Main.ParamsTestChild),
-        new("Icons Test", Routes.Main.IconsTestChild)
+        new("Icons Test", Routes.Main.IconsTestChild),
     ];
 
     public IReadOnlyList<MenuItem> FooterMenuItems { get; } = [

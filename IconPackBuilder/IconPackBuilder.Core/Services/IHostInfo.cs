@@ -1,3 +1,5 @@
+#pragma warning disable SA1649 // File name should match first type name: the file is named after IHostInfo, and the rule only considers classes
+
 namespace IconPackBuilder.Core.Services;
 
 /// <summary>

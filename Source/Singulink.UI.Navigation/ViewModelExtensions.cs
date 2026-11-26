@@ -42,8 +42,9 @@ public static class ViewModelExtensions
         /// <summary>
         /// Gets the parameter for the view model.
         /// </summary>
-        public TParam Parameter => MixinManager.TryGetParameter(viewModel, out var parameter) ? parameter :
-            throw new InvalidOperationException("View model is not associated with a parameter.");
+        public TParam Parameter => MixinManager.TryGetParameter(viewModel, out var parameter)
+            ? parameter
+            : throw new InvalidOperationException("View model is not associated with a parameter.");
     }
 
     /// <summary>

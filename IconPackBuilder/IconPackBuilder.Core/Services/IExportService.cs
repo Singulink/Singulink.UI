@@ -1,3 +1,5 @@
+#pragma warning disable SA1649 // File name should match first type name: the file is named after IExportService, and the rule only considers classes
+
 using IconPackBuilder.Data;
 
 namespace IconPackBuilder.Core.Services;
