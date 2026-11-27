@@ -325,11 +325,12 @@ internal static partial class Program
 
             if (root.TryGetProperty("metaphor", out var metaphorProp) && metaphorProp.ValueKind is JsonValueKind.Array)
             {
-                metaphors = [.. metaphorProp.EnumerateArray()
-                    .Where(m => m.ValueKind is JsonValueKind.String)
-                    .Select(m => m.GetString()!.Trim())
-                    .Where(m => m.Length > 0)
-                    .Distinct(StringComparer.OrdinalIgnoreCase),
+                metaphors = [
+                    .. metaphorProp.EnumerateArray()
+                        .Where(m => m.ValueKind is JsonValueKind.String)
+                        .Select(m => m.GetString()!.Trim())
+                        .Where(m => m.Length > 0)
+                        .Distinct(StringComparer.OrdinalIgnoreCase),
                 ];
             }
 
