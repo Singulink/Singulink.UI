@@ -40,7 +40,7 @@ jobs:
     if: ${{ inputs.identity }}
     runs-on: ubuntu-latest
     steps:
-      - uses: azure/login@v2
+      - uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -113,7 +113,7 @@ jobs:
 
       - name: Sign in to Azure (Entra ID federation)
         if: ${{ inputs.publish && env.AZURE_CLIENT_ID != '' }}
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
