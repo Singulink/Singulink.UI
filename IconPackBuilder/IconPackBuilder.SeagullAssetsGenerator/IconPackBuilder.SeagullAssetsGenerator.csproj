@@ -13,7 +13,7 @@
   -->
   <PropertyGroup>
     <!-- Package containing the Symbol enum (the symbol IDs and enum values that code points are derived from). -->
-    <FluentIconsCommonVersion>2.1.339.1</FluentIconsCommonVersion>
+    <FluentIconsCommonVersion>2.1.345</FluentIconsCommonVersion>
     <!-- Package containing SeagullFluentIcons.otf. -->
     <FluentIconsWinUIVersion>2.2.339.1</FluentIconsWinUIVersion>
     <!-- Git tag in https://github.com/davidxuang/FluentIcons that the packages were built from. Determines the upstream metadata commit. -->
