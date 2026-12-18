@@ -9,7 +9,7 @@
        2.x for Uno Platform 7), and each framework package depends on base package 1.x. -->
   <PropertyGroup Label="Package Versions">
     <NavigationVersion>8.0.0</NavigationVersion>
-    <XamlVersion>4.0.0</XamlVersion>
+    <XamlVersion>4.1.0</XamlVersion>
 
     <IconsVersion>1.3.0</IconsVersion>
     <IconsAvaloniaVersion>1.3.0</IconsAvaloniaVersion>
