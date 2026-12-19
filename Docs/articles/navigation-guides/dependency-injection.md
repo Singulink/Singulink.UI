@@ -1,5 +1,3 @@
-<div class="article">
-
 # Sharing Services Between View Models
 
 View models get their dependencies through standard constructor injection. This guide shows how services are wired, how a view model can provide services to the view models below it, and the presenter interface pattern for view-specific services.
@@ -188,5 +186,3 @@ For a dialog view model created with <xref:Singulink.UI.Navigation.IDialogPresen
 | 4 | The parameter's default value, or `null` for a nullable parameter |
 
 The first view model that provides the service supplies it, so a dialog that takes an interface implemented by several view models in the active route receives the deepest of them.
-
-</div>

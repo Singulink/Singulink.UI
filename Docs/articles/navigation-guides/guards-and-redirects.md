@@ -1,5 +1,3 @@
-<div class="article">
-
 # Guarding and Redirecting Navigations
 
 Routed view models can veto navigations away from them, or redirect navigations to them. This guide covers the guard and redirect APIs, and the common patterns: confirming unsaved changes, sending a signed-out user to the login page and redirecting a parent to its default child.
@@ -119,5 +117,3 @@ navigator.HookWindowClosedEvents(this);   // 'this' is the Window
 ```
 
 When the user closes the window, the navigator intercepts the close, runs <xref:Singulink.UI.Navigation.NavigatorCore.TryShutDownAsync> (which calls the guards of each active view model), and closes the window only if all of them allow it. So your unsaved-changes prompts also run when the user closes the window, with no extra wiring. See [Graceful Shutdown](winui-setup.md#graceful-shutdown).
-
-</div>

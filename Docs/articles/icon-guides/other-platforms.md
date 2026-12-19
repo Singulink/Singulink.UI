@@ -1,5 +1,3 @@
-<div class="article">
-
 # Windows Forms and Other Platforms
 
 The dedicated packages are conveniences, not requirements. An icon from a pack is just a code point in a font, so any framework that can draw text with a custom font can use the base **Singulink.UI.Icons** package directly. Read <xref:Singulink.UI.Icons.IIconGlyph.Glyph> (or <xref:Singulink.UI.Icons.IIconGlyph.CodePoint>), set the icon font, and use <xref:Singulink.UI.Icons.IconGlyphExtensions.GetGlyph(Singulink.UI.Icons.IIconGlyph,System.Boolean)> to pick the right-to-left glyph when the framework reports a right-to-left layout.
@@ -52,5 +50,3 @@ backLabel.SetIcon(FontIcons.Back, 16);
 ### Rendering Notes
 
 The Seagull glyphs live in a supplementary Unicode plane and are encoded as surrogate pairs. Modern GDI text rendering handles them, but if a glyph renders as a box on an older system, set `UseCompatibleTextRendering` to `true` on the control (or globally with `Application.SetCompatibleTextRenderingDefault(true)`) so GDI+ draws the text instead.
-
-</div>

@@ -1,5 +1,3 @@
-<div class="article">
-
 # Building an Icon Pack
 
 This page covers Icon Pack Builder itself: the ways to run it, the editor, what an export contains, the generated class, updating a pack and exporting from a build script. To get a first icon on screen, start with [Getting Started](getting-started.md).
@@ -92,5 +90,3 @@ To check in CI that the committed exports are up to date, export and then compar
 iconpackbuilder export MyApp.FontIcons.ipproj
 git diff --exit-code -- MyApp.FontIcons_Export      # fails if the export changed anything
 ```
-
-</div>

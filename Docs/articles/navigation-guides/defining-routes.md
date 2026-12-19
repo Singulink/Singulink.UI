@@ -1,5 +1,3 @@
-<div class="article">
-
 # Defining Routes
 
 Routes describe the hierarchy of your application as a tree of strongly-typed route parts. Each route part maps to a view model, and together they form the URL structure of your app.
@@ -134,5 +132,3 @@ _navigator = new Navigator(rootContent, builder => {
 ```
 
 See [WinUI / Uno Setup](winui-setup.md) for full navigator configuration and [Routed View Models and Lifecycle](view-models.md) for authoring the view models themselves.
-
-</div>

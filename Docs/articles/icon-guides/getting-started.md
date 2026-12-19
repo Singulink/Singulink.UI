@@ -1,5 +1,3 @@
-<div class="article">
-
 # Getting Started
 
 **Icon Pack Builder** creates trimmed, strongly-typed font icon packs for your application from the [Seagull Fluent Icons](https://github.com/davidxuang/FluentIcons) font, a single-font build of Microsoft's [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons). You pick the icons and variants your app uses, and the builder exports a small font and a C# class to use them by name. This page gets a first icon on screen.
@@ -82,5 +80,3 @@ Here are the pages most readers need next:
 - [Building an Icon Pack](building-a-pack.md): the builder's editor, the generated class, updating a pack and exporting in CI.
 - [Right-to-Left Support](rtl-support.md): how directional icons mirror.
 - [WinUI and Uno Platform](winui.md), or the guide for your framework from the table above.
-
-</div>

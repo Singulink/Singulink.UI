@@ -1,5 +1,3 @@
-<div class="article">
-
 # Showing Dialogs
 
 Dialogs are modal view models for short interactions such as confirmations, forms, pickers and alerts. The framework shows them, waits for them to close, returns their results and handles system back and the escape key.
@@ -229,5 +227,3 @@ While a nested dialog covers the parent, the parent is never shown as disabled, 
 - Dialogs cannot be shown from <xref:Singulink.UI.Navigation.IRoutedViewModelBase.OnNavigatedAwayAsync>.
 - Nested dialogs must be shown using the top dialog's `Navigator`. Use <xref:Singulink.UI.Navigation.IDialogPresenter.CanShowDialog> to check whether a presenter is currently allowed to show a dialog (e.g. before showing a dialog in response to a background event).
 - Only the top dialog can be closed. Closing a dialog while it has a nested dialog showing throws <xref:System.InvalidOperationException>.
-
-</div>

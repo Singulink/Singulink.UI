@@ -1,5 +1,3 @@
-<div class="article">
-
 # Route Parameters and Query Strings
 
 A view model takes at most one parameter, which the navigator fills from the URL. This page covers every kind of parameter beyond the single value shown in [Defining Routes](defining-routes.md#single-parameter): params models, query strings, optional values, route groups and lists.
@@ -315,5 +313,3 @@ if (this.Parameter.TryGetValue("ids", out ValueList<long> ids))
 
 > [!NOTE]
 > The list's string form is URI-safe and round-trips. It is tilde-separated (`~1~2~3`) when no value contains a tilde, and length-prefixed (`5~hello5~world`) when a value contains one, or as a safe fallback. You normally never build or parse it yourself.
-
-</div>

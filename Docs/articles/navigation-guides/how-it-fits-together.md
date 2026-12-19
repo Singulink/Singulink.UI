@@ -1,5 +1,3 @@
-<div class="article">
-
 # How Navigation Fits Together
 
 You write three things: **routes**, **view models** and **views**. The **navigator** ties them together. This page shows how they relate, what happens during a navigation, and the two ideas that the rest of the guides build on: busy state and services that flow down the tree.
@@ -78,5 +76,3 @@ Here are the pages most readers need next:
 - [Routed View Models and Lifecycle](view-models.md): what to do in each lifecycle method.
 - [Showing Dialogs](dialogs.md): confirmations, forms and message boxes.
 - [Guarding and Redirecting Navigations](guards-and-redirects.md): unsaved changes and default child pages.
-
-</div>

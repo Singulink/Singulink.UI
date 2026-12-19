@@ -1,5 +1,3 @@
-<div class="article">
-
 # Testing View Models
 
 View models built on the framework never depend on a UI framework, but they do depend on a navigator. A routed view model gets one when the navigator creates it. A dialog view model gets one when it is created with <xref:Singulink.UI.Navigation.IDialogPresenter.CreateDialogViewModel*>, or, if you construct it yourself, when it is shown.
@@ -169,5 +167,3 @@ navigator.Received().Close();
 ```
 
 This suits dialog view models well, since <xref:Singulink.UI.Navigation.IDialogNavigator> is small. It works only for a dialog view model that doesn't use its navigator in its constructor, which one created with <xref:Singulink.UI.Navigation.IDialogPresenter.CreateDialogViewModel*> can do. Routed view models are better served by <xref:Singulink.UI.Navigation.Testing.TestNavigator>. <xref:Singulink.UI.Navigation.INavigator> is large, and the application navigator makes the navigator and parameter available before the constructor runs, which attaching them after construction cannot replicate.
-
-</div>

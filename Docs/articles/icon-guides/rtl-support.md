@@ -1,5 +1,3 @@
-<div class="article">
-
 # Right-to-Left Support
 
 Some icons need to look different in right-to-left layouts: a "back" arrow points the other way, a list icon has its bullets on the other side. Microsoft marks these icons as directional and the Seagull font ships a separate right-to-left glyph for each of them, at a code point offset from the regular glyph. Non-directional icons such as checkmarks, clocks and media controls deliberately have no right-to-left version.
@@ -38,5 +36,3 @@ Explicit direction exists where the framework creates the visual itself from a d
 ### Binding Glyphs Directly
 
 The generated members convert to their regular glyph string through `ToString()`, so binding one straight to a string property such as `FontIcon.Glyph` or `TextBlock.Text` works and is fine for apps that never run right-to-left. Such a binding always yields the left-to-right glyph, which is the only difference from using the framework packages.
-
-</div>

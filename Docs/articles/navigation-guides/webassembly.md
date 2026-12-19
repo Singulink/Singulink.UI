@@ -1,5 +1,3 @@
-<div class="article">
-
 # Running in the Browser
 
 On Uno Platform's WebAssembly head, the navigator works with the browser: the address bar shows the current route, deep links open the right page, and the back and forward buttons navigate. This page covers what a WebAssembly app has to set up, and the one place where guards behave differently in a browser.
@@ -90,5 +88,3 @@ public async Task OnNavigatingAwayAsync(NavigatingArgs args)
         args.Cancel = true;
 }
 ```
-
-</div>

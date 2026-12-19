@@ -1,5 +1,3 @@
-<div class="article">
-
 # WPF
 
 Reference **Singulink.UI.Icons.Wpf** from the UI project. WPF has no font icon element, so icons are displayed as text: <xref:Singulink.UI.Icons.Wpf.AutoDirectionFontIcon> is a `TextBlock` that renders an icon from the pack and manages its own `Text`.
@@ -58,5 +56,3 @@ For a `TextBlock` inside a template that cannot be replaced, the <xref:Singulink
 var icon = new AutoDirectionFontIcon { Glyph = FontIcons.Back, FontFamily = (FontFamily)FindResource("IconFont") };
 AutoDirection.SetGlyph(existingTextBlock, FontIcons.Back);
 ```
-
-</div>

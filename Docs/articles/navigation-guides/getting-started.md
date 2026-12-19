@@ -1,5 +1,3 @@
-<div class="article">
-
 # Getting Started
 
 **Singulink.UI.Navigation** is a navigation framework for MVVM applications with an emphasis on maintainability, compile-time safety, testability, and full deep-linking support. It is designed for applications with hierarchical, route-based navigation where URLs map to a tree of view models and views. This page installs it and builds a two-page app.
@@ -201,5 +199,3 @@ Here is where most readers go next:
 - [WinUI / Uno Setup](winui-setup.md): the full navigator configuration and the system hooks.
 
 The [Playground](https://github.com/Singulink/Singulink.UI/tree/main/Playground) project is a runnable sample that exercises most of the framework.
-
-</div>

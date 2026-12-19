@@ -1,5 +1,3 @@
-<div class="article">
-
 # Upgrading to 7.1
 
 Version 7.1 adds route pinning and destination-aware guards, and changes two behaviors that existing code may depend on. Nothing stops compiling, but review the changes below when you upgrade.
@@ -34,5 +32,3 @@ Existing `CanBeCached => false` overrides are now redundant and can be removed. 
 - <xref:Singulink.UI.Navigation.INavigator.PinCurrentRoute> and <xref:Singulink.UI.Navigation.RoutePin> keep a view alive with its state intact while the user navigates elsewhere, together with <xref:Singulink.UI.Navigation.IRoutedViewModelBase.CanBePinned> and <xref:Singulink.UI.Navigation.INavigator.NavigateAsync(Singulink.UI.Navigation.NavigatorRoute)> for returning to it. See [Pinning a Route](caching-and-pinning.md#pinning-a-route).
 - <xref:Singulink.UI.Navigation.NavigatingArgs.TargetRoute> lets guards decide based on the destination of a navigation. See [Guarding and Redirecting Navigations](guards-and-redirects.md).
 - On WebAssembly, browser URLs are now relative to the site path the application is hosted under (`Navigator.BrowserBasePath`, from the Uno `WasmShellWebAppBasePath` property), so applications hosted under a sub-folder get correct deep links and address bar updates. See [Hosting Under a Sub-Folder](webassembly.md#hosting-under-a-sub-folder).
-
-</div>

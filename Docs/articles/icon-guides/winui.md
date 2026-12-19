@@ -1,5 +1,3 @@
-<div class="article">
-
 # WinUI and Uno Platform
 
 Reference **Singulink.UI.Icons.WinUI** from the UI project. It supports WinUI 3 (WinAppSDK) and every Uno Platform head from a single package.
@@ -117,5 +115,3 @@ Uno mirrors layout for `FlowDirection` on Skia-rendered heads. On Android, iOS a
 
 > [!NOTE]
 > Uno's flyouts and menus currently do not adopt the flow direction of their placement target (the popup content stays left-to-right), so icons inside them show their left-to-right glyphs even when the page is right-to-left. WinUI's flyouts follow the target, and icons inside them switch correctly.
-
-</div>

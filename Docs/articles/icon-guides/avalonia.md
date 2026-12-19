@@ -1,5 +1,3 @@
-<div class="article">
-
 # Avalonia
 
 Reference **Singulink.UI.Icons.Avalonia** from the UI project (built against Avalonia 11.3, verified on 11.3 and 12.1). Icons are displayed as text: <xref:Singulink.UI.Icons.Avalonia.AutoDirectionFontIcon> is a `TextBlock` that renders an icon from the pack and manages its own `Text`.
@@ -58,5 +56,3 @@ For a `TextBlock` inside a template that cannot be replaced, the <xref:Singulink
 var icon = new AutoDirectionFontIcon { Glyph = FontIcons.Back };
 AutoDirection.SetGlyph(existingTextBlock, FontIcons.Back);
 ```
-
-</div>

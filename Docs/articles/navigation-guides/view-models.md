@@ -1,5 +1,3 @@
-<div class="article">
-
 # Routed View Models and Lifecycle
 
 A routed view model is any class that implements <xref:Singulink.UI.Navigation.IRoutedViewModel> (no parameter) or <xref:Singulink.UI.Navigation.IRoutedViewModel`1> (with a parameter). When the app navigates to a matching route, the navigator creates the view model with constructor dependency injection.
@@ -216,5 +214,3 @@ A parent's child route changes and the parent stays active:
   OnRouteNavigatingAsync   (parent) can cancel
   OnRouteNavigatedAsync    (parent) after the child has swapped
 ```
-
-</div>

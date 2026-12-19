@@ -1,5 +1,3 @@
-<div class="article">
-
 # Upgrading to 7.0
 
 Version 7.0 makes a small number of breaking changes. This page lists each one with what it looked like before, so readers still on 6.x can map the current guides to their code. There are no separate 6.x guides; everything else in the documentation applies to both versions.
@@ -63,5 +61,3 @@ The rules are unchanged: only the top dialog can show a nested dialog or be clos
 ## Testing Package
 
 A new **Singulink.UI.Navigation.Testing** package provides an in-memory navigator for unit testing view models without a UI framework (see [Testing View Models](testing.md)). This is additive; nothing in existing projects changes.
-
-</div>

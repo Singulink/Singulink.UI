@@ -1,5 +1,3 @@
-<div class="article">
-
 # Singulink UI Toolkit
 
 **UI Toolkit** provides a variety of complementary MVVM and XAML-based components that help streamline complex UI development scenarios. It currently focuses on WinUI and Uno-based applications, but some components are UI framework-agnostic. Details of each component are provided below.
@@ -56,5 +54,3 @@ Here are some additional links to get you started:
 - [API Documentation](api/index.html) - Browse the fully documented API here.
 - [Chat on Discord](https://discord.gg/EkQhJFsBu6) - Have questions or want to discuss the library? This is the place for all Singulink project discussions.
 - [Github Repo](https://github.com/Singulink/Singulink.UI) - File issues, contribute pull requests or check out the code for yourself!
-
-</div>

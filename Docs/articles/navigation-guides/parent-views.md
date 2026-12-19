@@ -1,5 +1,3 @@
-<div class="article">
-
 # Parent Views and Child Navigation
 
 A parent route doesn't just "contain" its children conceptually; in WinUI/Uno it **hosts** them. The parent view stays mounted while child routes swap in and out of a child content host. This guide shows how to set up parent views correctly.
@@ -97,5 +95,3 @@ public partial class RepoViewModel : ObservableObject, IRoutedViewModel<string>
 ```
 
 Combined with the [Routes class pattern](defining-routes.md#routes-class-pattern), this gives you strongly-typed navigation buttons throughout the parent view without any magic strings. See <xref:Singulink.UI.Navigation.IConcreteChildRoutePart`1> and <xref:Singulink.UI.Navigation.INavigator.NavigatePartialAsync*> for details.
-
-</div>

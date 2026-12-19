@@ -1,5 +1,3 @@
-<div class="article">
-
 # Navigating
 
 Routed view models reach the navigator through `this.Navigator`, and the host (a window or top-level control) holds the `Navigator` instance directly. This guide covers the navigation APIs you'll use day-to-day.
@@ -201,5 +199,3 @@ To come back to a view with its state intact, for example to a half-filled form 
 ## Host Operations
 
 The host handles system back and forward requests and graceful shutdown, not the view models. See [System Back and Forward](winui-setup.md#system-back-and-forward) and [Graceful Shutdown](winui-setup.md#graceful-shutdown).
-
-</div>

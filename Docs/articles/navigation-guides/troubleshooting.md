@@ -1,5 +1,3 @@
-<div class="article">
-
 # Fixing Common Problems
 
 Each heading on this page is a symptom. Under it are the cause, the fix and a link to the page that covers it. Most of the navigator's checks run when the navigator is created, so many mistakes show up as an exception at startup rather than later.
@@ -78,5 +76,3 @@ The navigator was used from a background thread, for example inside `Task.Run`. 
 ## A Params Model Does Not Compile
 
 The `[RouteParamsModel]` generator reports errors SUIN001 to SUIN009 when a params model breaks one of its rules, such as a missing `partial` or `required`. See the [rules table](route-parameters.md#rules) for each ID and its fix.
-
-</div>

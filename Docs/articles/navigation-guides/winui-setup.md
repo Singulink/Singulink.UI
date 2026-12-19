@@ -1,5 +1,3 @@
-<div class="article">
-
 # WinUI / Uno Setup
 
 This guide covers the host-side configuration needed to wire a <xref:Singulink.UI.Navigation.WinUI.Navigator> into a WinUI or Uno Platform application. [Getting Started](getting-started.md#installing-the-packages) lists the packages to install and which version goes with which Uno Platform version.
@@ -179,5 +177,3 @@ else
 ```
 
 <xref:Singulink.UI.Navigation.WinUI.Navigator.HookWindowClosedEvents*> calls it for you when the user closes the window (see [Window Closing](#window-closing)).
-
-</div>

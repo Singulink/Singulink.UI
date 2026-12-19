@@ -1,5 +1,3 @@
-<div class="article">
-
 # .NET MAUI
 
 Reference **Singulink.UI.Icons.Maui** from the app project. MAUI displays font glyphs either as text in a `Label` or as an image through `FontImageSource`, and the package supports both.
@@ -53,5 +51,3 @@ AutoDirection.SetGlyph(label, FontIcons.Back);
 
 var source = new DirectionalFontImageSource { Icon = FontIcons.Save, FontFamily = "IconFont", FlowDirection = page.FlowDirection };
 ```
-
-</div>

@@ -1,5 +1,3 @@
-<div class="article">
-
 # Busy State and Background Work
 
 <xref:Singulink.UI.Tasks.TaskRunner> (from the [Singulink.UI.Tasks](https://github.com/Singulink/Singulink.UI) package) is a small but central piece of the navigation framework. Every navigator owns one, and every routed view model and dialog view model exposes it through `this.TaskRunner`. This guide explains what it does, how it integrates with navigation, and the patterns you'll use day-to-day.
@@ -221,5 +219,3 @@ public void Load_AddsItems()
 ```
 
 With the navigation framework, use [Testing View Models](testing.md) instead, which provides the context and a navigator.
-
-</div>

@@ -1,5 +1,3 @@
-<div class="article">
-
 # Dialog Buttons, Escape and Back
 
 `ContentDialog` has three built-in buttons, **primary**, **secondary** and **close**, but its default behavior is awkward to drive from a view model. Clicking a button closes the dialog, a command's `CanExecute` does not reach the button's enabled state, and intercepting a click usually means a code-behind event handler. The library changes this so that a dialog can be driven entirely with commands, and almost never needs an event handler.
@@ -142,5 +140,3 @@ System back calls <xref:Singulink.UI.Navigation.IDismissibleDialogViewModel.OnDi
 
 > [!NOTE]
 > If the close button is hidden (`CloseButtonText` is empty), escape is ignored even on a dismissible dialog. Only system back raises <xref:Singulink.UI.Navigation.IDismissibleDialogViewModel.OnDismissRequestedAsync> then.
-
-</div>

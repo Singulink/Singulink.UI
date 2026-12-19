@@ -1,5 +1,3 @@
-<div class="article">
-
 # Web Apps and Blazor
 
 Every export also writes a stylesheet and a JavaScript module for the pack, so web apps use the same icons and the same names as the .NET code. Copy the font, `<Class>.css` and, if needed, `<Class>.js` with `<Class>.d.ts` into the app's static assets. Keep the font next to the stylesheet, since the `@font-face` rule refers to it by file name.
@@ -43,5 +41,3 @@ Blazor apps can use the stylesheet classes as above, or render the glyph from th
     [CascadingParameter] public bool IsRightToLeft { get; set; }
 }
 ```
-
-</div>

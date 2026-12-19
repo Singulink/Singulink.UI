@@ -1,5 +1,3 @@
-<div class="article">
-
 # Upgrading to 8.0
 
 This guide covers upgrading an app from 7.x to 8.0. Version 8.0 moves the navigation packages to Uno Platform 7. Apart from the package versions, nothing changes for an app: the API and its behavior are the same as in 7.x.
@@ -25,5 +23,3 @@ The other WinUI packages of the toolkit moved to Uno Platform 7 at the same time
 | `Singulink.UI.Icons.WinUI` | 2.x | 1.x |
 
 The base `Singulink.UI.Icons` package and the WPF, Avalonia and .NET MAUI icon packages are not tied to Uno Platform and stay on 1.x (see [Packages](../icon-guides/getting-started.md#packages)).
-
-</div>

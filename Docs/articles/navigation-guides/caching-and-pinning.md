@@ -1,5 +1,3 @@
-<div class="article">
-
 # Keeping View Models Alive
 
 By default, the navigator disposes a view model along with its view when the app navigates away from it. Navigating to the route again, including by going back, creates a fresh instance. There are two ways to keep a view model alive while it is inactive:
@@ -107,5 +105,3 @@ An app that needs a pinned view to survive leaving its parent context can make t
 
 > [!WARNING]
 > Always dispose pins. The navigator does not keep them alive: a pin dropped without being disposed holds its instances until it is garbage collected, and a pin that was never stored anywhere can be collected while the app still expects its route to be retained. Debug builds report undisposed pins.
-
-</div>
